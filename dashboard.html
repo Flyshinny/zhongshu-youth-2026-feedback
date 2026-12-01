@@ -38,7 +38,7 @@ h2.sec small{font-size:13px;color:var(--mute);font-weight:normal;margin-left:6px
 .card h3 .avg{float:right;font-size:13.5px;color:var(--mute);font-weight:normal}
 /* 橫條 */
 .bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
-.bar .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .k{line-height:1.3}
 .bar .t{height:16px;background:var(--track);border-radius:5px;overflow:hidden}
 .bar .t i{display:block;height:100%;background:var(--teal);border-radius:5px}
 .bar.low .t i{background:var(--orange)}
@@ -55,8 +55,10 @@ h2.sec small{font-size:13px;color:var(--mute);font-weight:normal;margin-left:6px
 .empty{color:var(--grey);font-size:14px;padding:6px 0}
 /* 論壇 */
 .forums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media (max-width:640px){.forums{grid-template-columns:1fr}}
 .fm{background:var(--card);border-radius:14px;padding:14px}
+@media (max-width:640px){.forums{gap:6px}.fm{padding:10px 8px}.fm .fl{font-size:11px}.fm .fn{font-size:15px}
+  .fm .row{flex-direction:column;margin-top:6px;font-size:12px}.fm .row b{font-size:18px}}
+.more{display:block;margin:4px auto 0;font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 18px;cursor:pointer}
 .fm .fl{font-size:13px;color:var(--mute)}
 .fm .fn{font-weight:800;color:var(--navy);font-size:17px}
 .fm .row{display:flex;justify-content:space-between;margin-top:8px;font-size:14px}
@@ -122,7 +124,7 @@ const params = new URLSearchParams(location.search);
 const KEY = (location.hash.match(/k=([^&]+)/) || [])[1] || "";
 const DEMO = params.has("demo") || /demo/.test(location.hash);
 const app = document.getElementById("app");
-let ALL = [], ROLE = "", F = {region:"", id:""}, TAB = NOTES[0][0], Q = "";
+let ALL = [], ROLE = "", F = {region:"", id:""}, TAB = NOTES[0][0], Q = "", LIMIT = 12;
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const split = s => String(s || "").split("、").map(x => x.trim()).filter(Boolean);
@@ -247,8 +249,13 @@ function render(){
   <h2 class="sec">工作人員專區<small>${staff.length} 人填寫（幹部／工作人員／表演人員）</small></h2>
   <div class="grid">
     <div class="card"><h3>籌備與執行評分</h3>${bars(scoreList(rows, "籌備", STAFF), {score: 1, max: 5})}</div>
-    <div class="card"><h3>下次舉辦頻率</h3>${bars(FREQ.map(g => ({k: g, v: rows.filter(r => r["舉辦頻率"] === g).length, sub: pct(rows.filter(r => r["舉辦頻率"] === g).length, freqN) + "%"})))}
-      <h3 style="margin-top:16px">願意投入的項目<span class="avg">可複選</span></h3>${bars(INVEST.map(g => ({k: g, v: count(rows, "願意投入", g)})))}</div>
+  </div>
+
+  <h2 class="sec">全真青年的未來<small>${freqN} 人填寫</small></h2>
+  <div class="grid">
+    <div class="card"><h3>希望多久辦一次</h3>${bars(FREQ.map(g => ({k: g, v: rows.filter(r => r["舉辦頻率"] === g).length, sub: pct(rows.filter(r => r["舉辦頻率"] === g).length, freqN) + "%"})))}
+</div>
+    <div class="card"><h3>願意投入的項目<span class="avg">可複選</span></h3>${bars([...INVEST, "目前先不用"].map(g => ({k: g, v: count(rows, "願意投入", g)})))}</div>
   </div>
 
   <h2 class="sec">意見牆<small>不顯示姓名・可搜尋關鍵字</small></h2>
@@ -268,7 +275,7 @@ function render(){
 
   document.getElementById("fRegion").onchange = e => { F.region = e.target.value; render(); };
   document.getElementById("fId").onchange = e => { F.id = e.target.value; render(); };
-  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { TAB = b.dataset.tab; LIMIT = 12; render(); });
   const qi = document.getElementById("q");
   qi.oninput = () => { Q = qi.value; wall(rows); };
   wall(rows);
@@ -277,9 +284,12 @@ function wall(rows){
   const q = Q.trim();
   const list = rows.filter(r => (r[TAB] || "").trim() && (!q || r[TAB].includes(q))).reverse();
   const hl = s => { s = esc(s); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
-  document.getElementById("wall").innerHTML = list.length ? list.map(r =>
+  const shown = list.slice(0, LIMIT);
+  document.getElementById("wall").innerHTML = (list.length ? shown.map(r =>
     `<div class="note-card">${hl(r[TAB].trim())}<div class="meta">${esc(r["區域"])}・${esc(r["身分"])}・${esc(String(r["填寫時間"] || "").slice(5, 16))}</div></div>`).join("")
-    : `<div class="empty">${q ? "找不到含「" + esc(q) + "」的意見" : "尚無意見"}</div>`;
+    : `<div class="empty">${q ? "找不到含「" + esc(q) + "」的意見" : "尚無意見"}</div>`)
+    + (list.length > LIMIT ? `<button class="more" id="more">顯示全部 ${list.length} 則</button>` : "");
+  const m = document.getElementById("more"); if (m) m.onclick = () => { LIMIT = 9999; wall(rows); };
 }
 
 /* ---------- 測試資料（網址加 ?demo） ---------- */
