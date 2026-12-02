@@ -88,6 +88,7 @@ button.go[disabled]{opacity:.6}
 .vid:active{transform:translateY(2px);box-shadow:0 2px 0 #8f211d}
 .edit-btn{display:block;margin:14px auto 0;font:inherit;font-size:16px;font-weight:700;color:var(--teal);background:#fff;border:2px solid var(--teal);border-radius:14px;padding:11px 22px;cursor:pointer}
 .edit-note{font-size:13px;color:var(--mute);margin-top:6px}
+.new-btn{display:block;margin:22px auto 0;font:inherit;font-size:15px;color:var(--mute);background:none;border:none;text-decoration:underline;cursor:pointer}
 .done p{font-size:17px}
 </style>
 </head>
@@ -309,6 +310,7 @@ button.go[disabled]{opacity:.6}
   <a class="vid" href="https://youtu.be/z8_o2M84xV4?si=WFBUL7ok2MYK9mKa" target="_blank" rel="noopener">▶ 點我看精彩影片回顧</a>
   <button type="button" class="edit-btn" id="editBtn">✏️ 修改我的回答</button>
   <div class="edit-note">只有在這支手機、這個瀏覽器才能修改</div>
+  <button type="button" class="new-btn">👥 這支手機還有別人要填？點我填一份新的</button>
   <p id="demoNote" class="hidden" style="color:var(--err);font-size:14px">（測試模式：尚未設定收件網址，資料沒有送出）</p>
 </div>
 
@@ -507,6 +509,17 @@ document.getElementById("editBtn").onclick = () => {
   document.getElementById("done").classList.add("hidden"); f.classList.remove("hidden");
   update(); window.scrollTo(0, 0);
 };
+
+/* ===== 共用手機：幫另一位填一份新的（之前送出的不受影響） ===== */
+document.querySelectorAll(".new-btn").forEach(b => b.onclick = () => {
+  if (!confirm("要幫另一位填一份新的問卷嗎？\n（之前送出的那一份不會被改動）")) return;
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
+  f.reset(); EDIT_ID = null;
+  f.querySelectorAll(".bad").forEach(e => e.classList.remove("bad"));
+  document.getElementById("go").textContent = "送出回饋";
+  document.querySelectorAll(".done").forEach(d => d.classList.add("hidden")); f.classList.remove("hidden");
+  update(); window.scrollTo(0, 0);
+});
 
 /* ===== 啟動 ===== */
 if (new Date() > DEADLINE) { f.classList.add("hidden"); document.getElementById("closed").classList.remove("hidden"); }
