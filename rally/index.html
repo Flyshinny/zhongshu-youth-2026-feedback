@@ -102,6 +102,13 @@ button.go[disabled]{opacity:.6}
 
 <div id="closed" class="intro hidden" style="text-align:center">本回饋表單已於 12/8 截止，感恩您的關心🙏</div>
 
+<div id="qzDone" class="done hidden">
+  <div class="big">🙌</div>
+  <h2>您已在全真專屬問卷填寫過囉！</h2>
+  <p>大會師的回饋已經一起算進來了，<br>不用再填這份，感恩您🙏</p>
+  <a class="vid" href="https://youtu.be/z8_o2M84xV4?si=WFBUL7ok2MYK9mKa" target="_blank" rel="noopener">▶ 點我看精彩影片回顧</a>
+</div>
+
 <form id="f" novalidate>
 <div class="progress"><div class="bar"><i id="pbar"></i></div></div>
 
@@ -438,6 +445,10 @@ f.addEventListener("submit", async e => {
 
 /* ===== 啟動 ===== */
 if (new Date() > DEADLINE) { f.classList.add("hidden"); document.getElementById("closed").classList.remove("hidden"); }
+// 這支手機已填過全真版問卷（同網站共用 localStorage）→ 不讓他再填
+else if ((() => { try { return localStorage.getItem("fb2026_qz_done"); } catch(e) { return null; } })()) {
+  f.classList.add("hidden"); document.getElementById("qzDone").classList.remove("hidden");
+}
 loadDraft(); update();
 </script>
 </body>

@@ -472,7 +472,7 @@ f.addEventListener("submit", async e => {
       console.log("測試模式，送出內容：", data);
       document.getElementById("demoNote").classList.remove("hidden");
     }
-    try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+    try { localStorage.removeItem(DRAFT_KEY); localStorage.setItem("fb2026_qz_done", String(Date.now())); } catch(e){}   // 大會師專屬版用這個記號擋重複填寫
     f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
     window.scrollTo(0, 0);
   } catch (err) {
