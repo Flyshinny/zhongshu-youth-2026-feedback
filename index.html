@@ -145,7 +145,7 @@ button.go[disabled]{opacity:.6}
 </section>
 
 <!-- ============ 共融之夜 ============ -->
-<section class="sec hidden" id="sec-night">
+<section class="sec" id="sec-night">
   <h2>11/28 全真共融之夜<small>祖師殿前廣場・18:00–21:30・共 3 大題</small></h2>
 
   <h3 class="grp">一、整體與場地</h3>
@@ -180,7 +180,7 @@ button.go[disabled]{opacity:.6}
 </section>
 
 <!-- ============ 大會師 ============ -->
-<section class="sec hidden" id="sec-rally">
+<section class="sec" id="sec-rally">
   <h2>11/29 忠恕青年大會師<small>忠恕道院・08:00–16:55・共 3 大題</small></h2>
 
   <h3 class="grp">一、開場與賜導</h3>
@@ -351,8 +351,9 @@ const isVisible = el => !el.closest(".hidden");
 function update(){
   const id = vals("身分"), sess = vals("參加場次")[0] || "";
   show("q-group", id.includes("幹部") || id.includes("工作人員"));
-  show("sec-night", sess === "兩場都參加" || sess.includes("共融之夜"));
-  show("sec-rally", sess === "兩場都參加" || sess.includes("大會師"));
+  // 預設兩場都顯示；只有選了「只參加某一場」才隱藏另一場
+  show("sec-night", !sess.includes("只參加 11/29"));
+  show("sec-rally", !sess.includes("只參加 11/28"));
   show("sec-staff", id.some(v => ["幹部","工作人員","表演人員"].includes(v)));
   const inv = vals("願意投入");
   show("q-contact", inv.some(v => v !== "目前先不用"));
