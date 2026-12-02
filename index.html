@@ -308,7 +308,7 @@ button.go[disabled]{opacity:.6}
   <p>每一個意見我們都會認真彙整，<br>結果將於 12 月中回報給大家。</p>
   <p style="color:var(--mute);font-size:15px">一起吃、一起玩、一起成為一家人<br>我們下次見！</p>
   <a class="vid" href="https://youtu.be/z8_o2M84xV4?si=WFBUL7ok2MYK9mKa" target="_blank" rel="noopener">▶ 點我看精彩影片回顧</a>
-  <button type="button" class="edit-btn" id="editBtn">✏️ 修改我的回答</button>
+  <button type="button" class="edit-btn" id="editBtn">📋 按我看填寫結果或修改</button>
   <div class="edit-note">只有在這支手機、這個瀏覽器才能修改</div>
   <button type="button" class="new-btn">👥 這支手機還有別人要填？點我填一份新的</button>
   <p id="demoNote" class="hidden" style="color:var(--err);font-size:14px">（測試模式：尚未設定收件網址，資料沒有送出）</p>
@@ -322,7 +322,7 @@ const DEADLINE = new Date("2026-12-08T23:59:59+08:00"); // 截止時間
 const DRAFT_KEY = "fb2026_qz_draft";
 
 const SUBMIT_KEY = DRAFT_KEY.replace("draft", "submitted");   // 已送出的答案＋送出編號（修改用）
-let EDIT_ID = null;
+let EDIT_ID = null, EDIT_KEEP = false;   // EDIT_KEEP：舊紀錄找回來時看不到聯絡方式，留空就保留原本的
 const f = document.getElementById("f");
 let uid = 0;
 
@@ -467,6 +467,8 @@ f.addEventListener("submit", async e => {
   data["裝置"] = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "手機" : "電腦";
   data["送出編號"] = EDIT_ID || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));   // 防止重複寫入；修改時沿用原編號
   if (EDIT_ID) data["_update"] = true;
+  const keep = EDIT_ID && EDIT_KEEP && !data["聯絡方式"];
+  if (keep) data["_keepContact"] = true;
 
   const btn = document.getElementById("go"); btn.disabled = true; btn.textContent = "送出中…";
   try {
@@ -476,6 +478,7 @@ f.addEventListener("submit", async e => {
       if (data["大會師_整體滿意度"]) {
         const rally = {"_sheet": "大會師回饋", "單位": "全真", "來源": "全真版問卷"};
         if (EDIT_ID) rally["_update"] = true;
+        if (keep) rally["_keepContact"] = true;
         Object.keys(data).forEach(k => {
           if (["身分","組別","區域","年齡層","舉辦頻率","願意投入","聯絡方式","裝置","送出編號"].includes(k) || /^(大會師|籌備|未來)_/.test(k)) rally[k] = data[k];
         });
@@ -488,9 +491,9 @@ f.addEventListener("submit", async e => {
       document.getElementById("demoNote").classList.remove("hidden");
     }
     try { localStorage.removeItem(DRAFT_KEY); localStorage.setItem("fb2026_qz_done", String(Date.now()));
-          localStorage.setItem(SUBMIT_KEY, JSON.stringify({id: data["送出編號"], raw})); } catch(e){}   // 大會師專屬版用這個記號擋重複填寫
+          localStorage.setItem(SUBMIT_KEY, JSON.stringify({id: data["送出編號"], raw, keepContact: keep})); } catch(e){}   // 大會師專屬版用這個記號擋重複填寫
     document.getElementById("doneTitle").textContent = EDIT_ID ? "修改完成，感恩您！" : "感恩您的回饋！";
-    EDIT_ID = null; btn.disabled = false; btn.textContent = "送出回饋";
+    EDIT_ID = null; EDIT_KEEP = false; btn.disabled = false; btn.textContent = "送出回饋";
     f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
     window.scrollTo(0, 0);
   } catch (err) {
@@ -501,9 +504,32 @@ f.addEventListener("submit", async e => {
 
 /* ===== 修改我的回答：只認這支手機存的送出編號 ===== */
 function getRecord(){ try { return JSON.parse(localStorage.getItem(SUBMIT_KEY) || "null"); } catch(e) { return null; } }
-document.getElementById("editBtn").onclick = () => {
-  const rec = getRecord(); if (!rec) { alert("這支手機找不到您之前填寫的紀錄，無法修改。"); return; }
-  fill(rec.raw); EDIT_ID = rec.id;
+// 「修改」功能上線前填的手機：只存了送出時間 → 到試算表找回那一筆
+async function lookupRecord(){
+  let t; try { t = localStorage.getItem("fb2026_qz_done"); } catch(e) {}
+  if (!t || !GAS_URL) return null;
+  try {
+    const j = await (await fetch(GAS_URL + "?action=mine&t=" + encodeURIComponent(t))).json();
+    if (!j.ok || !j.row || !j.row["送出編號"]) return null;
+    const raw = {};
+    Object.entries(j.row).forEach(([k, v]) => {
+      if (!v || ["填寫時間","修改時間","原填寫時間","裝置","送出編號"].includes(k)) return;
+      const m = (k === "身分" || k === "區域") && String(v).match(/其他：(.*)$/);
+      if (m) { raw[k] = String(v).replace("其他：" + m[1], "其他"); raw[k + "_其他"] = m[1]; }
+      else raw[k] = v;
+    });
+    const rec = {id: j.row["送出編號"], raw, keepContact: true};
+    try { localStorage.setItem(SUBMIT_KEY, JSON.stringify(rec)); } catch(e) {}
+    return rec;
+  } catch (e) { return null; }
+}
+document.getElementById("editBtn").onclick = async () => {
+  const b = document.getElementById("editBtn"), label = b.textContent;
+  let rec = getRecord();
+  if (!rec) { b.disabled = true; b.textContent = "讀取中…"; rec = await lookupRecord(); b.disabled = false; b.textContent = label; }
+  if (!rec) { alert("找不到您之前填寫的紀錄，暫時無法查看或修改，請洽活動承辦人。"); return; }
+  fill(rec.raw); EDIT_ID = rec.id; EDIT_KEEP = !!rec.keepContact;
+  f.querySelector('[name="聯絡方式"]').placeholder = EDIT_KEEP ? "之前已留過，不用重填（要更改再填新的）" : "例：王小明／LINE：xiaoming123";
   f.querySelectorAll(".bad").forEach(e => e.classList.remove("bad"));
   document.getElementById("go").textContent = "送出修改";
   document.getElementById("done").classList.add("hidden"); f.classList.remove("hidden");
@@ -514,7 +540,7 @@ document.getElementById("editBtn").onclick = () => {
 document.querySelectorAll(".new-btn").forEach(b => b.onclick = () => {
   if (!confirm("要幫另一位填一份新的問卷嗎？\n（之前送出的那一份不會被改動）")) return;
   try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
-  f.reset(); EDIT_ID = null;
+  f.reset(); EDIT_ID = null; EDIT_KEEP = false;
   f.querySelectorAll(".bad").forEach(e => e.classList.remove("bad"));
   document.getElementById("go").textContent = "送出回饋";
   document.querySelectorAll(".done").forEach(d => d.classList.add("hidden")); f.classList.remove("hidden");
@@ -528,10 +554,8 @@ else if (getRecord()) {   // 這支手機已填過 → 顯示完成頁與「修�
   f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
 }
 else if ((() => { try { return localStorage.getItem("fb2026_qz_done"); } catch(e) { return null; } })()) {
-  // 「修改」功能上線前填的人：只有已填記號、沒有答案紀錄 → 一樣顯示完成頁，但無法修改
+  // 「修改」功能上線前填的人：只有已填記號 → 一樣顯示完成頁，按鈕會到試算表找回答案
   document.getElementById("doneTitle").textContent = "您已經填寫過囉！";
-  document.getElementById("editBtn").classList.add("hidden");
-  document.querySelector(".edit-note").classList.add("hidden");
   f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
 }
 loadDraft(); update();
