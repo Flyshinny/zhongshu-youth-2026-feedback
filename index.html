@@ -514,6 +514,13 @@ else if (getRecord()) {   // 這支手機已填過 → 顯示完成頁與「修�
   document.getElementById("doneTitle").textContent = "您已經填寫過囉！";
   f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
 }
+else if ((() => { try { return localStorage.getItem("fb2026_qz_done"); } catch(e) { return null; } })()) {
+  // 「修改」功能上線前填的人：只有已填記號、沒有答案紀錄 → 一樣顯示完成頁，但無法修改
+  document.getElementById("doneTitle").textContent = "您已經填寫過囉！";
+  document.getElementById("editBtn").classList.add("hidden");
+  document.querySelector(".edit-note").classList.add("hidden");
+  f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
+}
 loadDraft(); update();
 </script>
 </body>
