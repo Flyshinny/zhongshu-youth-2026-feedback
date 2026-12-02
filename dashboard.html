@@ -108,10 +108,16 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbx2-0P7P3C2XWqrzfSBD0PI
 const REGIONS = ["天如區","光輝區","天儲區","至善區","天龍區","天選區","德容區","天隆區","參健區","育樂營"];
 const IDS     = ["幹部","工作人員","表演人員","參與學員","點傳師／講師"];
 const AGES    = ["高中（含）以下","大專","社會青年（30 歲以下）","31～40 歲","41 歲以上"];
-const NIGHT   = ["入場報到・隨機就坐","點傳師開場","自助燒烤（餐點與流程）","桌邊活動一","桌邊活動二","桌邊活動三","桌邊認識（與同桌交流）","摸彩活動","點傳師結語・大合照"];
-const RALLY   = ["報到流程","主持人暖場","開場表演－前人愿行","大會師啟航","合照・午獻香","相見歡・午餐","青年論壇","心靈迴響","點傳師論壇","大合唱－青春舞道","場地動線與指引"];
+// 兩場各 3 大題：[大題名稱, 評分項目]
+const NIGHT_G = [["整體與場地", ["整體滿意度","場地佈置（燈光、音響、投影）","開場表演"]],
+                 ["桌邊活動",   ["活動一：支援前線","活動二：猜歌遊戲","活動三：比手劃腳"]],
+                 ["餐點與摸彩", ["自助燒烤（餐點與流程）","摸彩活動"]]];
+const RALLY_G = [["開場與賜導", ["整體滿意度","報到流程","開場表演－前人愿行"]],
+                 ["論壇",       ["青年論壇","點傳師論壇"]],
+                 ["閉幕",       ["心靈迴響","大合唱－青春舞道","場地動線與指引"]]];
+const NIGHT = NIGHT_G.flatMap(g => g[1]).filter(x => x !== "整體滿意度");
+const RALLY = RALLY_G.flatMap(g => g[1]).filter(x => x !== "整體滿意度");
 const STAFF   = ["事前分工與任務說明清楚","彩排時間安排（11/28 下午）","現場聯繫與臨時應變","工作交流會（11/28 晚間）","用餐與休息安排"];
-const FAV     = ["點傳師開場","自助燒烤","桌邊活動一","桌邊活動二","桌邊活動三","桌邊認識","摸彩","結語・大合照"];
 const FORUMS  = [["6F","開創論壇","社區拓點／志工服務"],["5F","人才論壇","人才培育／營隊運作"],["4F","高峰論壇","渡人成全／開荒佈道"]];
 const FREQ    = ["每年一次","兩年一次","不定期，有需要再辦","不需要再辦"];
 const INVEST  = ["參與籌備","擔任論壇引言或分享","擔任表演人員","擔任工作人員","回到所屬區域推動相關做法"];
@@ -182,6 +188,13 @@ function scoreList(rows, prefix, items){
               .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
 }
 
+function groupAvg(rows, prefix, groups){
+  return groups.map(([name, items], i) => {
+    const a = items.flatMap(it => rows.map(r => num(r[prefix + "_" + it])).filter(x => x != null));
+    return {k: "一二三"[i] + "、" + name, v: a.length ? a.reduce((s, x) => s + x, 0) / a.length : null, n: a.length};
+  });
+}
+
 /* ---------- 畫面 ---------- */
 function render(){
   const opts = (arr, cur) => arr.map(x => `<option ${x === cur ? "selected" : ""}>${esc(x)}</option>`).join("");
@@ -220,18 +233,15 @@ function render(){
   <h2 class="sec">11/28 共融之夜<small>${night.length} 人填寫・低於 ${LOW} 分標「待改善」</small></h2>
   <div class="grid">
     <div class="card"><h3>各環節平均分數<span class="avg">由高到低</span></h3>${bars(scoreList(rows, "共融之夜", NIGHT), {score: 1, max: 5})}</div>
-    <div class="card">
-      <h3>最喜歡的環節</h3>${bars(FAV.map(g => ({k: g, v: rows.filter(r => r["共融之夜_最喜歡環節"] === g).length})).sort((a, b) => b.v - a.v))}
-      <h3 style="margin-top:16px">隨機就坐認識新朋友</h3>${stack(rows, "共融之夜_認識新朋友", ["認識了 3 位以上","認識了 1～2 位","沒有認識新朋友","我原本就都認識"], ["#2f7f7a","#7fb8b2","#e07b2e","#c9c3b4"])}
-      <h3 style="margin-top:16px">活動時間長度</h3>${stack(rows, "共融之夜_時間長度", ["太短","剛好","太長"], ["#7fb8b2","#2f7f7a","#e07b2e"])}
-    </div>
+    <div class="card"><h3>三大題平均<span class="avg">該大題所有評分的平均</span></h3>${bars(groupAvg(rows, "共融之夜", NIGHT_G), {score: 1, max: 5})}</div>
   </div>
 
   <h2 class="sec">11/29 大會師<small>${rally.length} 人填寫</small></h2>
   <div class="grid">
     <div class="card"><h3>各環節平均分數<span class="avg">由高到低</span></h3>${bars(scoreList(rows, "大會師", RALLY), {score: 1, max: 5})}</div>
     <div class="card">
-      <h3>青年論壇討論時間</h3>${stack(rows, "大會師_論壇討論時間", ["不夠，還有很多想法沒說完","剛好","太長"], ["#e07b2e","#2f7f7a","#7fb8b2"])}
+      <h3>三大題平均<span class="avg">該大題所有評分的平均</span></h3>${bars(groupAvg(rows, "大會師", RALLY_G), {score: 1, max: 5})}
+      <h3 style="margin-top:16px">青年論壇討論時間</h3>${stack(rows, "大會師_論壇討論時間", ["不夠，還有很多想法沒說完","剛好","太長"], ["#e07b2e","#2f7f7a","#7fb8b2"])}
       <h3 style="margin-top:16px">三個論壇比較</h3>
       <div class="forums">${FORUMS.map(([fl, fn, ft]) => {
         const fr = rows.filter(r => String(r["大會師_參加論壇"] || "").startsWith(fl));
@@ -304,9 +314,8 @@ function fakeData(){
       "年齡層": pick(AGES), "參加場次": s, "舉辦頻率": pick(["每年一次","每年一次","兩年一次","不定期，有需要再辦"]),
       "願意投入": pick(["目前先不用","參與籌備","擔任工作人員、回到所屬區域推動相關做法","擔任表演人員"])};
     if (r["願意投入"] !== "目前先不用") r["聯絡方式"] = "測試" + i + "／LINE：test" + i;
-    if (s !== "只參加 11/29 大會師") { r["共融之夜_整體滿意度"] = sc(4.3); NIGHT.forEach((n, j) => r["共融之夜_" + n] = j === 2 ? sc(3.1) : sc(4.2));
-      r["共融之夜_最喜歡環節"] = pick(FAV); r["共融之夜_認識新朋友"] = pick(["認識了 3 位以上","認識了 1～2 位","我原本就都認識"]); r["共融之夜_時間長度"] = pick(["剛好","剛好","太長"]); }
-    if (s !== "只參加 11/28 共融之夜") { r["大會師_整體滿意度"] = sc(4.4); RALLY.forEach((n, j) => r["大會師_" + n] = j === 10 ? sc(3.2) : sc(4.3));
+    if (s !== "只參加 11/29 大會師") { r["共融之夜_整體滿意度"] = sc(4.3); NIGHT.forEach((n, j) => r["共融之夜_" + n] = j === 5 ? sc(3.1) : sc(4.2)); }
+    if (s !== "只參加 11/28 共融之夜") { r["大會師_整體滿意度"] = sc(4.4); RALLY.forEach((n, j) => r["大會師_" + n] = j === 6 ? sc(3.2) : sc(4.3));
       r["大會師_參加論壇"] = pick(["6F 開創論壇","5F 人才論壇","4F 高峰論壇"]); r["大會師_論壇討論時間"] = pick(["不夠，還有很多想法沒說完","剛好"]); }
     if (/工作人員|幹部|表演/.test(id)) STAFF.forEach(n => r["籌備_" + n] = sc(3.9));
     if (i % 3 === 0) r["未來_人才"] = pick(txt); if (i % 4 === 0) r["未來_開創"] = pick(txt); if (i % 5 === 0) r["大會師_最有收穫的一句話"] = "前人的愿要我們接下去";

@@ -35,6 +35,7 @@ header.hero{background:linear-gradient(160deg,var(--navy),#2c5a72 60%,var(--teal
 .intro b{color:var(--teal)}
 section.sec{margin-top:22px}
 .sec>h2{font-size:19px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--teal);line-height:1.35}
+.grp{font-size:16.5px;color:var(--teal);margin:18px 0 8px 2px}
 .sec>h2 small{display:block;font-size:13px;color:var(--mute);font-weight:normal}
 .sec-note{background:var(--teal-l);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:12px}
 .q{background:var(--card);border-radius:16px;padding:16px 16px 14px;margin-bottom:12px;border:2px solid transparent;scroll-margin-top:40px}
@@ -145,36 +146,33 @@ button.go[disabled]{opacity:.6}
 
 <!-- ============ 共融之夜 ============ -->
 <section class="sec hidden" id="sec-night">
-  <h2>11/28 全真共融之夜<small>祖師殿前廣場・18:00–21:30</small></h2>
+  <h2>11/28 全真共融之夜<small>祖師殿前廣場・18:00–21:30・共 3 大題</small></h2>
 
+  <h3 class="grp">一、整體與場地</h3>
   <div class="q single-scale" data-name="共融之夜_整體滿意度" data-req="1" data-type="scale">
     <div class="t">共融之夜整體滿意度<span class="req">*</span></div>
     <div class="scale-legend"><span>1 非常不滿意</span><span>5 非常滿意</span></div>
     <div class="msg">請選擇分數</div>
   </div>
-
   <div class="q" data-type="grid" data-prefix="共融之夜" data-req="1"
-       data-items="入場報到・隨機就坐|點傳師開場|自助燒烤（餐點與流程）|桌邊活動一|桌邊活動二|桌邊活動三|桌邊認識（與同桌交流）|摸彩活動|點傳師結語・大合照">
-    <div class="t">各環節評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
-    <div class="msg">還有環節沒評分（標紅色的項目）</div>
+       data-items="場地佈置（燈光、音響、投影）|開場表演">
+    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
+    <div class="msg">還有項目沒評分（標紅色的項目）</div>
   </div>
 
-  <div class="q" data-name="共融之夜_最喜歡環節" data-req="1" data-type="radio">
-    <div class="t">您最喜歡哪一個環節？<span class="req">*</span></div>
-    <div class="opts" data-opts="點傳師開場|自助燒烤|桌邊活動一|桌邊活動二|桌邊活動三|桌邊認識|摸彩|結語・大合照"></div>
-    <div class="msg">請選擇一個</div>
+  <h3 class="grp">二、桌邊活動</h3>
+  <div class="q" data-type="grid" data-prefix="共融之夜" data-req="1"
+       data-items="活動一：支援前線|活動二：猜歌遊戲|活動三：比手劃腳">
+    <div class="t">三個桌邊活動，各給幾分？<span class="req">*</span><div class="hint">1 分最低、5 分最高</div></div>
+    <div class="msg">還有活動沒評分（標紅色的項目）</div>
   </div>
 
-  <div class="q" data-name="共融之夜_認識新朋友" data-type="radio">
-    <div class="t">「隨機就坐」讓您認識了新朋友嗎？</div>
-    <div class="opts" data-opts="認識了 3 位以上|認識了 1～2 位|沒有認識新朋友|我原本就都認識"></div>
+  <h3 class="grp">三、餐點、摸彩與建議</h3>
+  <div class="q" data-type="grid" data-prefix="共融之夜" data-req="1"
+       data-items="自助燒烤（餐點與流程）|摸彩活動">
+    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高</div></div>
+    <div class="msg">還有項目沒評分（標紅色的項目）</div>
   </div>
-
-  <div class="q" data-name="共融之夜_時間長度" data-type="radio">
-    <div class="t">整體活動時間長度（18:00–21:30）</div>
-    <div class="opts" data-opts="太短|剛好|太長"></div>
-  </div>
-
   <div class="q" data-name="共融之夜_建議">
     <div class="t">對共融之夜，想說的一句話或建議</div>
     <textarea name="共融之夜_建議" placeholder="選填"></textarea>
@@ -183,36 +181,46 @@ button.go[disabled]{opacity:.6}
 
 <!-- ============ 大會師 ============ -->
 <section class="sec hidden" id="sec-rally">
-  <h2>11/29 忠恕青年大會師<small>忠恕道院・08:00–16:55</small></h2>
+  <h2>11/29 忠恕青年大會師<small>忠恕道院・08:00–16:55・共 3 大題</small></h2>
 
+  <h3 class="grp">一、開場與賜導</h3>
   <div class="q single-scale" data-name="大會師_整體滿意度" data-req="1" data-type="scale">
     <div class="t">大會師整體滿意度<span class="req">*</span></div>
     <div class="scale-legend"><span>1 非常不滿意</span><span>5 非常滿意</span></div>
     <div class="msg">請選擇分數</div>
   </div>
-
   <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
-       data-items="報到流程|主持人暖場|開場表演－前人愿行|大會師啟航|合照・午獻香|相見歡・午餐|青年論壇|心靈迴響|點傳師論壇|大合唱－青春舞道|場地動線與指引">
-    <div class="t">各環節評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
-    <div class="msg">還有環節沒評分（標紅色的項目）</div>
+       data-items="報到流程|開場表演－前人愿行">
+    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
+    <div class="msg">還有項目沒評分（標紅色的項目）</div>
   </div>
-
-  <div class="q" data-name="大會師_參加論壇" data-req="1" data-type="radio">
-    <div class="t">您參加的是哪一場青年論壇？<span class="req">*</span></div>
-    <div class="opts" data-opts="6F 開創論壇：社區拓點／志工服務|5F 人才論壇：人才培育／營隊運作|4F 高峰論壇：渡人成全／開荒佈道|沒有參加論壇"></div>
-    <div class="msg">請選擇一項</div>
-  </div>
-
-  <div class="q" data-name="大會師_論壇討論時間" data-type="radio">
-    <div class="t">青年論壇的討論時間</div>
-    <div class="opts" data-opts="不夠，還有很多想法沒說完|剛好|太長"></div>
-  </div>
-
   <div class="q" data-name="大會師_最有收穫的一句話">
     <div class="t">在專題賜導、點傳師論壇或結班賜導中，您最有收穫的一句話或觀念是？</div>
     <textarea name="大會師_最有收穫的一句話" placeholder="選填"></textarea>
   </div>
 
+  <h3 class="grp">二、論壇</h3>
+  <div class="q" data-name="大會師_參加論壇" data-req="1" data-type="radio">
+    <div class="t">您參加的是哪一場青年論壇？<span class="req">*</span></div>
+    <div class="opts" data-opts="6F 開創論壇：社區拓點／志工服務|5F 人才論壇：人才培育／營隊運作|4F 高峰論壇：渡人成全／開荒佈道|沒有參加論壇"></div>
+    <div class="msg">請選擇一項</div>
+  </div>
+  <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
+       data-items="青年論壇|點傳師論壇">
+    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
+    <div class="msg">還有項目沒評分（標紅色的項目）</div>
+  </div>
+  <div class="q" data-name="大會師_論壇討論時間" data-type="radio">
+    <div class="t">青年論壇的討論時間</div>
+    <div class="opts" data-opts="不夠，還有很多想法沒說完|剛好|太長"></div>
+  </div>
+
+  <h3 class="grp">三、閉幕與建議</h3>
+  <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
+       data-items="心靈迴響|大合唱－青春舞道|場地動線與指引">
+    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
+    <div class="msg">還有項目沒評分（標紅色的項目）</div>
+  </div>
   <div class="q" data-name="大會師_建議">
     <div class="t">對大會師，想說的一句話或建議</div>
     <textarea name="大會師_建議" placeholder="選填"></textarea>
