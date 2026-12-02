@@ -86,6 +86,8 @@ button.go[disabled]{opacity:.6}
 .done h2{color:var(--navy);font-size:24px;margin:10px 0}
 .vid{display:inline-block;margin:18px 0 6px;background:#c4302b;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.05em;padding:13px 26px;border-radius:14px;box-shadow:0 4px 0 #8f211d}
 .vid:active{transform:translateY(2px);box-shadow:0 2px 0 #8f211d}
+.edit-btn{display:block;margin:14px auto 0;font:inherit;font-size:16px;font-weight:700;color:var(--teal);background:#fff;border:2px solid var(--teal);border-radius:14px;padding:11px 22px;cursor:pointer}
+.edit-note{font-size:13px;color:var(--mute);margin-top:6px}
 .done p{font-size:17px}
 </style>
 </head>
@@ -301,10 +303,12 @@ button.go[disabled]{opacity:.6}
 
 <div id="done" class="done hidden">
   <div class="big">🌄</div>
-  <h2>感恩您的回饋！</h2>
+  <h2 id="doneTitle">感恩您的回饋！</h2>
   <p>每一個意見我們都會認真彙整，<br>結果將於 12 月中回報給大家。</p>
   <p style="color:var(--mute);font-size:15px">一起吃、一起玩、一起成為一家人<br>我們下次見！</p>
   <a class="vid" href="https://youtu.be/z8_o2M84xV4?si=WFBUL7ok2MYK9mKa" target="_blank" rel="noopener">▶ 點我看精彩影片回顧</a>
+  <button type="button" class="edit-btn" id="editBtn">✏️ 修改我的回答</button>
+  <div class="edit-note">只有在這支手機、這個瀏覽器才能修改</div>
   <p id="demoNote" class="hidden" style="color:var(--err);font-size:14px">（測試模式：尚未設定收件網址，資料沒有送出）</p>
 </div>
 
@@ -315,6 +319,8 @@ const GAS_URL  = "https://script.google.com/macros/s/AKfycbx2-0P7P3C2XWqrzfSBD0P
 const DEADLINE = new Date("2026-12-08T23:59:59+08:00"); // 截止時間
 const DRAFT_KEY = "fb2026_qz_draft";
 
+const SUBMIT_KEY = DRAFT_KEY.replace("draft", "submitted");   // 已送出的答案＋送出編號（修改用）
+let EDIT_ID = null;
 const f = document.getElementById("f");
 let uid = 0;
 
@@ -417,7 +423,10 @@ function collect(){
 function saveDraft(){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); } catch(e){} }
 function loadDraft(){
   let d; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch(e){}
-  if (!d) return;
+  if (d) fill(d);
+}
+function fill(d){
+  f.querySelectorAll("input,textarea").forEach(i => { if (i.type === "radio" || i.type === "checkbox") i.checked = false; else if (i.name) i.value = ""; });
   Object.entries(d).forEach(([k, v]) => {
     const els = f.querySelectorAll(`[name="${k}"]`);
     els.forEach(i => {
@@ -454,7 +463,8 @@ f.addEventListener("submit", async e => {
     delete data[k + "_其他"];
   });
   data["裝置"] = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "手機" : "電腦";
-  data["送出編號"] = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // 防止重複寫入
+  data["送出編號"] = EDIT_ID || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));   // 防止重複寫入；修改時沿用原編號
+  if (EDIT_ID) data["_update"] = true;
 
   const btn = document.getElementById("go"); btn.disabled = true; btn.textContent = "送出中…";
   try {
@@ -463,26 +473,47 @@ f.addEventListener("submit", async e => {
       // 有填大會師的題目 → 同步寫一份到「大會師回饋」分頁（單位＝全真），全真青年不用再填大會師專屬版
       if (data["大會師_整體滿意度"]) {
         const rally = {"_sheet": "大會師回饋", "單位": "全真", "來源": "全真版問卷"};
+        if (EDIT_ID) rally["_update"] = true;
         Object.keys(data).forEach(k => {
           if (["身分","組別","區域","年齡層","舉辦頻率","願意投入","聯絡方式","裝置","送出編號"].includes(k) || /^(大會師|籌備|未來)_/.test(k)) rally[k] = data[k];
         });
         try { await send(rally); } catch (e) {}
+      } else if (EDIT_ID) {
+        try { await send({"_sheet": "大會師回饋", "送出編號": EDIT_ID, "_delete": true}); } catch (e) {}   // 改成沒參加大會師 → 拿掉同步那一列
       }
     } else {
       console.log("測試模式，送出內容：", data);
       document.getElementById("demoNote").classList.remove("hidden");
     }
-    try { localStorage.removeItem(DRAFT_KEY); localStorage.setItem("fb2026_qz_done", String(Date.now())); } catch(e){}   // 大會師專屬版用這個記號擋重複填寫
+    try { localStorage.removeItem(DRAFT_KEY); localStorage.setItem("fb2026_qz_done", String(Date.now()));
+          localStorage.setItem(SUBMIT_KEY, JSON.stringify({id: data["送出編號"], raw})); } catch(e){}   // 大會師專屬版用這個記號擋重複填寫
+    document.getElementById("doneTitle").textContent = EDIT_ID ? "修改完成，感恩您！" : "感恩您的回饋！";
+    EDIT_ID = null; btn.disabled = false; btn.textContent = "送出回饋";
     f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
     window.scrollTo(0, 0);
   } catch (err) {
     alert("送出失敗，請確認網路後再按一次送出。");
-    btn.disabled = false; btn.textContent = "送出回饋";
+    btn.disabled = false; btn.textContent = EDIT_ID ? "送出修改" : "送出回饋";
   }
 });
 
+/* ===== 修改我的回答：只認這支手機存的送出編號 ===== */
+function getRecord(){ try { return JSON.parse(localStorage.getItem(SUBMIT_KEY) || "null"); } catch(e) { return null; } }
+document.getElementById("editBtn").onclick = () => {
+  const rec = getRecord(); if (!rec) { alert("這支手機找不到您之前填寫的紀錄，無法修改。"); return; }
+  fill(rec.raw); EDIT_ID = rec.id;
+  f.querySelectorAll(".bad").forEach(e => e.classList.remove("bad"));
+  document.getElementById("go").textContent = "送出修改";
+  document.getElementById("done").classList.add("hidden"); f.classList.remove("hidden");
+  update(); window.scrollTo(0, 0);
+};
+
 /* ===== 啟動 ===== */
 if (new Date() > DEADLINE) { f.classList.add("hidden"); document.getElementById("closed").classList.remove("hidden"); }
+else if (getRecord()) {   // 這支手機已填過 → 顯示完成頁與「修改我的回答」
+  document.getElementById("doneTitle").textContent = "您已經填寫過囉！";
+  f.classList.add("hidden"); document.getElementById("done").classList.remove("hidden");
+}
 loadDraft(); update();
 </script>
 </body>
