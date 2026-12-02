@@ -159,21 +159,20 @@ button.go[disabled]{opacity:.6}
 
 <!-- ============ 大會師 ============ -->
 <section class="sec" id="sec-rally">
-  <h2>大會師回饋<small>忠恕道院・08:00–16:55・共 3 大題</small></h2>
+  <h2>大會師心得回饋<small>忠恕道院・08:00–16:55・共 3 大題</small></h2>
 
-  <h3 class="grp">一、開場與賜導</h3>
-  <div class="q single-scale" data-name="大會師_整體滿意度" data-req="1" data-type="scale">
-    <div class="t">大會師整體滿意度<span class="req">*</span></div>
-    <div class="scale-legend"><span>1 非常不滿意</span><span>5 非常滿意</span></div>
-    <div class="msg">請選擇分數</div>
+  <h3 class="grp">一、最有收穫的單元</h3>
+  <div class="q" data-name="大會師_最有收穫的單元" data-req="1" data-type="checkbox" data-max="3">
+    <div class="t">今天哪些單元讓您最有心得或收穫？<span class="req">*</span><div class="hint">可複選，最多 3 個</div></div>
+    <div class="opts" data-opts="開場表演－前人愿行|大會師啟航（劉總領導點傳師賜導）|專題賜導（莊昇堂點傳師）|青年論壇|心靈迴響|點傳師論壇|結班賜導|大合唱－青春舞道|相見歡・午餐交流"></div>
+    <div class="msg">請至少選一個單元</div>
   </div>
-  <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
-       data-items="報到流程|開場表演－前人愿行">
-    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
-    <div class="msg">還有項目沒評分（標紅色的項目）</div>
+  <div class="q" data-name="大會師_單元心得">
+    <div class="t">這些單元帶給您什麼心得或收穫？</div>
+    <textarea name="大會師_單元心得" placeholder="選填，寫一兩句就很好"></textarea>
   </div>
   <div class="q" data-name="大會師_最有收穫的一句話">
-    <div class="t">在專題賜導、點傳師論壇或結班賜導中，您最有收穫的一句話或觀念是？</div>
+    <div class="t">印象最深、最有收穫的一句話或觀念是？</div>
     <textarea name="大會師_最有收穫的一句話" placeholder="選填"></textarea>
   </div>
 
@@ -183,24 +182,22 @@ button.go[disabled]{opacity:.6}
     <div class="opts" data-opts="6F 開創論壇：社區拓點／志工服務|5F 人才論壇：人才培育／營隊運作|4F 高峰論壇：渡人成全／開荒佈道|沒有參加論壇"></div>
     <div class="msg">請選擇一項</div>
   </div>
-  <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
-       data-items="青年論壇|點傳師論壇">
-    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
-    <div class="msg">還有項目沒評分（標紅色的項目）</div>
+  <div class="q" data-name="大會師_論壇心得">
+    <div class="t">論壇中，讓您印象最深的分享或想法是？</div>
+    <textarea name="大會師_論壇心得" placeholder="選填"></textarea>
   </div>
   <div class="q" data-name="大會師_論壇討論時間" data-type="radio">
     <div class="t">青年論壇的討論時間</div>
     <div class="opts" data-opts="不夠，還有很多想法沒說完|剛好|太長"></div>
   </div>
 
-  <h3 class="grp">三、閉幕與建議</h3>
-  <div class="q" data-type="grid" data-prefix="大會師" data-req="1"
-       data-items="心靈迴響|大合唱－青春舞道|場地動線與指引">
-    <div class="t">請評分<span class="req">*</span><div class="hint">1 分最低、5 分最高；沒參與到的選「未參與」</div></div>
-    <div class="msg">還有項目沒評分（標紅色的項目）</div>
+  <h3 class="grp">三、整體心得與建議</h3>
+  <div class="q" data-name="大會師_整體心得">
+    <div class="t">參加完這次大會師，用一句話寫下您的心得</div>
+    <textarea name="大會師_整體心得" placeholder="選填"></textarea>
   </div>
   <div class="q" data-name="大會師_建議">
-    <div class="t">對大會師，想說的一句話或建議</div>
+    <div class="t">對大會師，想說的話或建議</div>
     <textarea name="大會師_建議" placeholder="選填"></textarea>
   </div>
 </section>
@@ -352,6 +349,8 @@ f.addEventListener("change", e => {
       if (t.value === "目前先不用" ? i !== t : i.value === "目前先不用") i.checked = false;
     });
   }
+  const mq = t.closest(".q[data-max]");
+  if (mq && t.checked && mq.querySelectorAll("input:checked").length > +mq.dataset.max) { t.checked = false; alert("最多選 " + mq.dataset.max + " 個喔！"); }
   const q = t.closest(".q"); if (q) { q.classList.remove("bad"); const r = t.closest(".rate"); if (r) r.classList.remove("bad"); }
   update(); saveDraft();
 });

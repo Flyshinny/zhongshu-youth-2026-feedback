@@ -117,8 +117,9 @@ const STAFF   = ["事前分工與任務說明清楚","彩排時間安排（11/28
 const FORUMS  = [["6F","開創論壇","社區拓點／志工服務"],["5F","人才論壇","人才培育／營隊運作"],["4F","高峰論壇","渡人成全／開荒佈道"]];
 const FREQ    = ["每年一次","兩年一次","不定期，有需要再辦","不需要再辦"];
 const INVEST  = ["參與籌備","擔任論壇引言或分享","擔任表演人員","擔任工作人員","回到所屬區域推動相關做法"];
-const NOTES   = [["未來_開創","開創"],["未來_人才","人才"],["未來_高峰","高峰"],["未來_其他建議","其他建議"],
-                 ["大會師_最有收穫的一句話","最有收穫的一句話"],["大會師_建議","大會師建議"],
+const SESS    = ["開場表演－前人愿行","大會師啟航（劉總領導點傳師賜導）","專題賜導（莊昇堂點傳師）","青年論壇","心靈迴響","點傳師論壇","結班賜導","大合唱－青春舞道","相見歡・午餐交流"];
+const NOTES   = [["大會師_單元心得","單元心得"],["大會師_最有收穫的一句話","最有收穫的一句話"],["大會師_論壇心得","論壇心得"],["大會師_整體心得","一句話心得"],
+                 ["未來_開創","開創"],["未來_人才","人才"],["未來_高峰","高峰"],["未來_其他建議","其他建議"],["大會師_建議","大會師建議"],
                  ["籌備_最需改善","工作人員：最需改善"],["籌備_值得保留","工作人員：值得保留"]];
 const LOW = 3.5;
 
@@ -197,7 +198,9 @@ function groupAvg(rows, prefix, groups){
 function render(){
   const opts = (arr, cur) => arr.map(x => `<option ${x === cur ? "selected" : ""}>${esc(x)}</option>`).join("");
   const rows = ALL.filter(r => (!F.unit || unitOf(r) === F.unit) && (!F.id || split(r["身分"]).some(v => v.replace(/^其他：.*/, "其他") === F.id)));
-  const rally = rows.filter(r => r["大會師_整體滿意度"]);
+  const rally = rows.filter(r => r["大會師_最有收穫的單元"]);
+  const sessList = SESS.map(g => ({k: g, v: count(rally, "大會師_最有收穫的單元", g)})).sort((a, b) => b.v - a.v);
+  const sessTop = sessList[0] && sessList[0].v ? sessList[0] : null;
   const staff = rows.filter(r => STAFF.some(s => r["籌備_" + s]) || r["籌備_最需改善"] || r["籌備_值得保留"]);
   const willing = rows.filter(r => split(r["願意投入"]).some(v => v !== "目前先不用"));
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Taipei"}).format(new Date()).replace(/-/g, "/");
@@ -215,7 +218,7 @@ function render(){
   <div class="kpis">
     <div class="kpi"><div class="l">回覆數</div><div class="v">${rows.length}<small>份</small></div><div class="s">今天新增 ${todayN} 份</div></div>
     <div class="kpi"><div class="l">已回覆單位</div><div class="v">${unitN}<small>/ ${UNITS.length}</small></div><div class="s">個單位有人填寫</div></div>
-    <div class="kpi"><div class="l">大會師 整體滿意度</div><div class="v">${fmt(aR.v)}<small>/ 5</small></div><div class="s">${aR.n} 人評分</div></div>
+    <div class="kpi"><div class="l">最多人有收穫的單元</div><div class="v" style="font-size:20px;line-height:1.35;padding:6px 0">${sessTop ? esc(sessTop.k) : "–"}</div><div class="s">${sessTop ? `${sessTop.v} 人選・占 ${pct(sessTop.v, rally.length)}%` : "尚無資料"}</div></div>
     <div class="kpi"><div class="l">希望每年辦</div><div class="v">${pct(yearly, freqN)}<small>%</small></div><div class="s">${yearly} / ${freqN} 人</div></div>
     <div class="kpi"><div class="l">願意投入下一屆</div><div class="v">${willing.length}<small>人</small></div><div class="s">占 ${pct(willing.length, rows.length)}%</div></div>
   </div>
@@ -229,21 +232,20 @@ function render(){
       <h3 style="margin-top:16px">年齡層</h3>${bars(AGES.map(g => ({k: g, v: rows.filter(r => r["年齡層"] === g).length})))}</div>
   </div>
 
-  <h2 class="sec">大會師各環節<small>${rally.length} 人填寫</small></h2>
+  <h2 class="sec">最有收穫的單元<small>${rally.length} 人回答・可複選，最多 3 個</small></h2>
   <div class="grid">
-    <div class="card"><h3>各環節平均分數<span class="avg">由高到低</span></h3>${bars(scoreList(rows, "大會師", RALLY), {score: 1, max: 5})}</div>
+    <div class="card"><h3>各單元被選為「最有收穫」的人數<span class="avg">由多到少</span></h3>${bars(sessList.map(x => ({...x, sub: pct(x.v, rally.length) + "%"})))}</div>
     <div class="card">
-      <h3>三大題平均<span class="avg">該大題所有評分的平均</span></h3>${bars(groupAvg(rows, "大會師", RALLY_G), {score: 1, max: 5})}
-      <h3 style="margin-top:16px">青年論壇討論時間</h3>${stack(rows, "大會師_論壇討論時間", ["不夠，還有很多想法沒說完","剛好","太長"], ["#e07b2e","#2f7f7a","#7fb8b2"])}
+      <h3>青年論壇討論時間</h3>${stack(rows, "大會師_論壇討論時間", ["不夠，還有很多想法沒說完","剛好","太長"], ["#e07b2e","#2f7f7a","#7fb8b2"])}
       <h3 style="margin-top:16px">三個論壇比較</h3>
       <div class="forums">${FORUMS.map(([fl, fn, ft]) => {
         const fr = rows.filter(r => String(r["大會師_參加論壇"] || "").startsWith(fl));
-        const a = avg(fr, "大會師_青年論壇");
         const short = fr.filter(r => String(r["大會師_論壇討論時間"] || "").startsWith("不夠")).length;
         const sp = pct(short, fr.filter(r => r["大會師_論壇討論時間"]).length);
+        const notes = fr.filter(r => (r["大會師_論壇心得"] || "").trim()).length;
         return `<div class="fm" style="background:var(--bg)"><div class="fl">${fl}・${ft}</div><div class="fn">${fn}</div>
           <div class="row"><span>參加人數</span><b>${fr.length}</b></div>
-          <div class="row"><span>論壇平均</span><b class="${a.v != null && a.v < LOW ? "warn" : ""}">${fmt(a.v)}</b></div>
+          <div class="row"><span>寫論壇心得</span><b>${notes}</b></div>
           <div class="row"><span>覺得時間不夠</span><b class="${sp >= 50 ? "warn" : ""}">${sp}%</b></div></div>`;
       }).join("")}</div>
     </div>
@@ -308,7 +310,9 @@ function fakeData(){
       "願意投入": pick(["目前先不用","參與籌備","擔任工作人員、回到所屬區域推動相關做法","擔任表演人員"])};
     if (u === "全真") r["區域"] = pick(REGIONS.slice(0, 8));
     if (r["願意投入"] !== "目前先不用") r["聯絡方式"] = "測試" + i + "／LINE：test" + i;
-    r["大會師_整體滿意度"] = sc(4.4); RALLY.forEach((n, j) => r["大會師_" + n] = j === 6 ? sc(3.2) : sc(4.3));
+    r["大會師_最有收穫的單元"] = [...new Set([pick(SESS), pick(SESS.slice(1, 4)), pick(SESS)])].join("、");
+    if (i % 2 === 0) r["大會師_單元心得"] = pick(["聽完專題賜導，更清楚自己為什麼要承擔","論壇聽到其他單位的做法，很有啟發","心靈迴響時很感動，想起當初求道的初心"]);
+    if (i % 4 === 1) r["大會師_論壇心得"] = pick(txt);
     r["大會師_參加論壇"] = pick(["6F 開創論壇","5F 人才論壇","4F 高峰論壇"]); r["大會師_論壇討論時間"] = pick(["不夠，還有很多想法沒說完","剛好"]);
     if (/工作人員|幹部|表演/.test(id)) STAFF.forEach(n => r["籌備_" + n] = sc(3.9));
     if (i % 3 === 0) r["未來_人才"] = pick(txt); if (i % 4 === 0) r["未來_開創"] = pick(txt); if (i % 5 === 0) r["大會師_最有收穫的一句話"] = "前人的愿要我們接下去";
