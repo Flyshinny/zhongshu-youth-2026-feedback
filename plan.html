@@ -10,17 +10,23 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
 header{background:var(--brand);color:#fff;padding:28px 20px 22px}
-header .in,main{max-width:980px;margin:0 auto}
+header .in,main,nav .in{max-width:980px;margin:0 auto}
 header h1{margin:0;font-size:26px;letter-spacing:.04em}
 header p{margin:4px 0 0;opacity:.9;font-size:14px}
 .status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}
 .status button{background:#fff;color:var(--brand);border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}
 .pill{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px 20px;font-size:14px}
+nav a{white-space:nowrap;color:var(--sub);text-decoration:none;padding:4px 10px;border-radius:999px}
+nav a:hover{background:var(--brand2);color:var(--brand)}
+nav a.new{color:var(--warn);font-weight:700}
 main{padding:20px}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:52px}
+section.focus{border:2px solid var(--brand)}
 h2{margin:0 0 12px;font-size:20px;color:var(--brand)}
 h2 small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px}
-h3{margin:18px 0 6px;font-size:16px}
+h3{margin:20px 0 6px;font-size:16px}
 .lead{font-size:18px;font-weight:700;margin:0 0 6px}
 .muted{color:var(--sub);font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
@@ -40,11 +46,14 @@ h3{margin:18px 0 6px;font-size:16px}
 .bar .tr i{display:block;height:100%;background:var(--brand);border-radius:6px}
 .bar.low .tr i{background:var(--warn)}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{background:var(--brand2);font-weight:700;white-space:nowrap}
 td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
 tr.hl td{background:var(--warnbg)}
+.lowc{color:var(--warn);font-weight:700}
 .tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;background:var(--brand2);color:var(--brand)}
 .tag.w{background:var(--warnbg);color:var(--warn)}
 ol.plan>li{margin:0 0 12px}
@@ -52,6 +61,17 @@ ol.plan b{color:var(--brand)}
 .q{background:#fafbfb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
 .q span{display:block;color:var(--sub);font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--brand2);border-radius:12px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:16px;color:var(--brand)}
+.box ul{margin:0;padding-left:18px;font-size:14px}
+.org{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
+.org .lv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.org .n{border:1.5px solid var(--brand);border-radius:10px;padding:6px 12px;font-size:14px;background:#fff;text-align:center}
+.org .n.top{background:var(--brand);color:#fff}
+.org .n small{display:block;color:var(--sub);font-size:12px}
+.org .n.top small{color:#d9eef2}
+.org .ar{color:var(--sub);font-size:13px}
 .decide{background:var(--warnbg);border-radius:12px;padding:14px 18px}
 .decide li{margin:6px 0}
 .banner{display:none;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:14px}
@@ -59,8 +79,8 @@ ol.plan b{color:var(--brand)}
 .keybox input{font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:220px}
 .keybox button{font-size:16px;padding:8px 16px;border:0;border-radius:8px;background:var(--brand);color:#fff;margin-left:6px;cursor:pointer}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 60px}section{padding:18px 16px}header h1{font-size:21px}}
-@media print{header{background:#fff;color:var(--ink)}.status button{display:none}section{break-inside:avoid}}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 60px}section{padding:18px 16px}header h1{font-size:21px}}
+@media print{header{background:#fff;color:var(--ink)}.status button,nav{display:none}section{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -73,15 +93,18 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
     <button id="reload">↻ 立即更新</button>
   </div>
 </div></header>
+<nav><div class="in">
+  <a href="#s1">結論</a><a href="#s2">五個訊號</a><a href="#s3" class="new">各區建制與共辦</a><a href="#s4">行事曆</a><a href="#s5">提案</a><a href="#s6">時程</a><a href="#s7">待拍板</a><a href="#s8">回饋摘錄</a>
+</div></nav>
 
 <main id="main">
 <div class="banner" id="drift"></div>
 
 <!-- 一、結論 -->
-<section>
+<section id="s1">
   <h2>一、一句話結論</h2>
-  <p class="lead">大家肯定「橫向交流」，但大會師的「對象」和「籌備節奏」要重新設計，才能真正成為青年的大會師。</p>
-  <p class="muted">分析文字依 12/02 22:43 的 35 份回覆撰寫；下方數字會跟著表單即時更新。填表者只代表全真各區回覆者，不等於全部出席者。</p>
+  <p class="lead">大家肯定「跨區交流」，也願意回到地方做；接下來的關鍵，是讓各區有固定的青年編制，用同一套方法一起辦，而不是每次活動才臨時找人。</p>
+  <p class="muted">分析文字依 12/03 22:06 的 63 份回覆重寫；下方數字會跟著表單即時更新。填表者只代表全真各區回覆者，不等於全部出席者。</p>
   <div class="kpis">
     <div class="kpi"><b id="k-n">–</b><span>回覆份數</span></div>
     <div class="kpi"><b id="k-cr">–</b><span>共融之夜 滿意度（/5）</span></div>
@@ -92,49 +115,134 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
 </section>
 
 <!-- 二、五個訊號 -->
-<section>
+<section id="s2">
   <h2>二、回饋看板的五個關鍵訊號<small>數字即時更新</small></h2>
 
   <div class="sig warn">
-    <div class="t">① 「青年」大會師，回覆者以中壯年為主</div>
-    41 歲以上占 <span class="num" id="s-41">–</span>，30 歲以下（含大專、高中）只有 <span class="num" id="s-30">–</span>。
-    意見牆也直接點出「比較像三代大會師」「非青年的參與者太多」「建議改名傳承大會師」。
-    <b>這不是辦得不好，而是對象定位要先談清楚。</b>
+    <div class="t">① 「青年」大會師，回覆者仍以中壯年為主</div>
+    41 歲以上占 <span class="num" id="s-41">–</span>，30 歲以下（含大專、高中）占 <span class="num" id="s-30">–</span>。
+    回饋連續出現「老中青三代大會師」「為了湊人數擴大年齡」「對象要更明確」。
+    也有人提醒：<b>帶班幹部和剛開始承擔的人需求不同，不要「大鍋炒」。</b>
     <div class="bars" id="b-age"></div>
   </div>
 
   <div class="sig warn">
-    <div class="t">② 論壇是最弱的一段，而且「話還沒說完」</div>
-    大會師各環節中，青年論壇 <span class="num" id="s-yf">–</span>、心靈迴響 <span class="num" id="s-xl">–</span> 墊底；
+    <div class="t">② 論壇「話還沒說完」，青年想交流而不是只聽</div>
+    青年論壇 <span class="num" id="s-yf">–</span>、心靈迴響 <span class="num" id="s-xl">–</span>，仍是大會師分數偏低的環節；
     <span class="num" id="s-short">–</span> 的人覺得論壇時間不夠。
-    回饋說「七成時間是上對下的灌輸」「想了解青年人的心聲」。
+    回饋說「一整天只討論 30–40 分鐘，一半的人還沒發言」「很少有機會讓各區分享自己的強項」。
     <div class="bars" id="b-dh"></div>
   </div>
 
   <div class="sig warn">
-    <div class="t">③ 籌備：分工說明是唯一低於 3.5 分的項目</div>
-    工作人員評「事前分工與任務說明清楚」只有 <span class="num" id="s-staff">–</span> 分，彩排安排 <span class="num" id="s-reh">–</span>。
-    具體卡點：表演準備太趕、電子手冊當天才發、座位圖沒傳到窗口、回饋表單太晚發。
+    <div class="t">③ 籌備：<span id="s-stafflow">–</span>仍是工作人員評分最低的一項</div>
+    事前分工說明 <span class="num" id="s-staff">–</span> 分、現場臨時應變 <span class="num" id="s-resp">–</span> 分。
+    卡點很具體：表演召集與團練太趕、電子手冊和座位圖當天才發、閉幕整潔工作沒有事先公布。
+    有人建議改成「兩個半天」：前一天下午場佈加彩排，第二天上午大會師。
     <div class="bars" id="b-staff"></div>
   </div>
 
   <div class="sig good">
-    <div class="t">④ 共融之夜成功：輕鬆、跨區、一起吃飯</div>
-    共融之夜 <span class="num" id="s-cr">–</span> 分，高於大會師。最受好評的是摸彩、猜歌、燒烤；
-    回饋說「可以認識其他單位的學長」「自辦接地氣，共辦有力量」。<b>這是要保留並放大的模式。</b>
+    <div class="t">④ 共融之夜成功：輕鬆、跨區、各區分段主持</div>
+    共融之夜 <span class="num" id="s-cr">–</span> 分，高於大會師。最受好評的是摸彩、猜歌和燒烤；
+    「各區分工主持每個 Part、互相學習、壓力不大」正是<b>共辦的雛形</b>。
+    可以改的是：燒烤和桌邊活動同時進行太忙，可以改成先吃再玩；摸彩獎品不用逐年加碼。
   </div>
 
   <div class="sig good">
-    <div class="t">⑤ 動能還在：多數人願意回到地方做</div>
-    <span class="num" id="s-will">–</span> 願意投入下一屆，其中最多人選「回到所屬區域推動」（<span class="num" id="s-back">–</span> 人）。
-    頻率意見分歧：每年一次 <span class="num" id="s-y1">–</span>、兩年一次 <span class="num" id="s-y2">–</span>、不定期 <span class="num" id="s-yx">–</span>。
+    <div class="t">⑤ 動能在地方：最多人想「回到所屬區域推動」</div>
+    <span class="num" id="s-will">–</span> 願意投入下一屆，其中「回區推動」<span class="num" id="s-back">–</span> 人最多。
+    頻率意見：每年一次 <span class="num" id="s-y1">–</span>、兩年一次 <span class="num" id="s-y2">–</span>、不定期 <span class="num" id="s-yx">–</span>。
+    <b>想做的人在各區，所以要先把各區的編制建起來，熱度才接得住。</b>
     <div class="bars" id="b-will"></div>
   </div>
 </section>
 
-<!-- 三、行事曆 -->
-<section>
-  <h2>三、對照 115 年度全真行事曆<small>來源：114.11.12 修正版</small></h2>
+<!-- 三、各區建制（新增重點） -->
+<section id="s3" class="focus">
+  <h2>三、各區打硬建制：集體領導、統一帶動的共辦<small>本次新增重點</small></h2>
+  <p>回饋裡最一致的聲音，是「不要只為了活動才聚集」。舉例：</p>
+  <div class="q">「集體領導、集體帶動」不是口號。沒有騰出時間、空間讓幹部真正合力共辦，線上的幹部會漸漸淡出。<span>天選區・參與學員</span></div>
+  <div class="q">青年要有常設功能組別，不要為了活動或任務才聚集，平常要有共同平台凝聚。寒暑假營隊統一各區資源共辦，7/19 是好的開始。<span>至善區・參與學員</span></div>
+  <div class="q">人才培育要用同樣的系統，並有穩定的回報機制；地方也要相信培訓後的人力，充分授權讓他們接棒。<span>至善區・工作人員</span></div>
+  <p class="muted">其他呼應：「打破組線，以地區聚集」「凝聚年輕人可從區域出發」「期許全真區域整合」「盤點重複區域的需求，讓人力發揮到最好」。</p>
+
+  <h3>1. 建制：每區一個「區青年小組」，和全真青年部上下對口</h3>
+  <div class="org">
+    <div class="n top">全真青年部<small>蕭仁德、陳品翰點傳師｜青年推廣・影音・活動・讀經推廣・校園營隊</small></div>
+    <div class="ar">▼ 每月聯席會（各區窗口出席）▲ 每月一頁回報</div>
+    <div class="lv">
+      <div class="n">天如區</div><div class="n">光輝區</div><div class="n">天儲區</div><div class="n">至善區</div><div class="n">天龍區</div><div class="n">天選區</div><div class="n">德容區</div><div class="n">天隆區</div><div class="n">參健區</div>
+    </div>
+    <div class="ar">▼ 每區固定編制（常設，不是活動前才找人）</div>
+    <div class="lv">
+      <div class="n">區負責點傳師<small>1 位，帶領</small></div>
+      <div class="n">區青年窗口<small>1 位，對口聯絡</small></div>
+      <div class="n">活動／表演<small>組長</small></div>
+      <div class="n">人才／營隊<small>組長</small></div>
+      <div class="n">影音／資訊<small>組長</small></div>
+      <div class="n">社區拓點／讀經<small>組長</small></div>
+      <div class="n">關懷成全<small>組長</small></div>
+    </div>
+  </div>
+  <p class="muted">五個功能組直接對應全真青年部既有分工，區裡的組長就是全真各組的當然成員。人少的區可以一人兼兩組，或和鄰近區合組，但每個位置都要有名字。育樂營是全真跨區團隊，不列為一個「區」，改為人才／營隊組的共同培訓基地。</p>
+
+  <h3>2. 集體領導：決定一起做，責任分得清楚</h3>
+  <div class="grid3">
+    <div class="box"><h4>每月聯席會</h4><ul>
+      <li>全真青年部點傳師＋9 區窗口</li>
+      <li>搭全真道務助理企劃小組（每月第二週二晚上）前後，不另開新會</li>
+      <li>會後一週內，把決議回到各區群組</li>
+    </ul></div>
+    <div class="box"><h4>輪值主辦</h4><ul>
+      <li>每季小型會師由一區主辦、兩區協辦，輪流做</li>
+      <li>沿用共融之夜「各區分段主持」的方式</li>
+      <li>主辦區負責內容，青年部負責資源與場地</li>
+    </ul></div>
+    <div class="box"><h4>公平分攤</h4><ul>
+      <li>共辦人力、經費參考全真既有的「各區分配標準比率」</li>
+      <li>例如至善、光輝各 15%，天如、天儲、天隆各 12%</li>
+      <li>比例一次說清楚，就不必每次協調</li>
+    </ul></div>
+  </div>
+
+  <h3>3. 統一帶動：同一套方法，各區照著做</h3>
+  <div class="grid2">
+    <div class="box"><h4>五個「統一」</h4><ul>
+      <li><b>一張青年行事曆：</b>各區活動都排進同一張表，避免撞期與人力重疊</li>
+      <li><b>一套培訓課：</b>道理＋團隊協作＋活動專業；營隊輔導員培訓做為核心</li>
+      <li><b>一個教案庫：</b>營隊、讀經、社區班的教案集中，各區直接取用</li>
+      <li><b>一套系統：</b>報名、報到、回饋表單由青年部長期管理，不綁個人帳號</li>
+      <li><b>一頁回報：</b>每月固定格式：辦了什麼、新人幾位、卡在哪裡</li>
+    </ul></div>
+    <div class="box"><h4>三種「共辦」</h4><ul>
+      <li><b>營隊共辦：</b>寒暑假營隊統一調度各區人力，以 7/19 五大營隊為範本</li>
+      <li><b>社區據點共辦：</b>盤點各區讀經班、社區班，重疊的整合，空白的由鄰區支援；可結合里長、社區協會、活動中心</li>
+      <li><b>分眾共辦：</b>學界（高中、大專）、社青新手、帶班幹部分開設計，各區依對象派人，不再大鍋炒</li>
+    </ul></div>
+  </div>
+
+  <h3>4. 各區現況體檢<small class="muted">（依回饋表單即時計算，用來找各區的種子人選，不是評比）</small></h3>
+  <div class="tw"><table id="t-region">
+    <thead><tr><th>區域</th><th class="c">回覆數</th><th class="c">40 歲以下</th><th class="c">點傳師／幹部</th><th class="c">願意投入</th><th class="c">回區推動</th><th class="c">大會師滿意度</th></tr></thead>
+    <tbody><tr><td colspan="7" class="muted">讀取中…</td></tr></tbody>
+  </table></div>
+  <p class="muted">「願意投入」與「回區推動」的名單在幹部看板可查，請各區窗口從名單中邀請組長人選。回覆少的區，不代表沒有人，而是先要把窗口建起來。</p>
+
+  <h3>5. 建制三步走（116 年）</h3>
+  <div class="tw"><table>
+    <tr><th>階段</th><th>目標</th><th>完成的樣子</th></tr>
+    <tr><td class="d">116/1–3 建編制</td><td>各區「區青年小組」名單到位</td><td>9 區都有負責點傳師、窗口與至少 3 位組長；3/14 研習會公布</td></tr>
+    <tr><td class="d">116/4–6 跑機制</td><td>聯席會、月回報、第一輪輪值主辦</td><td>連續 3 個月有回報；第 1 場小型會師由輪值區主辦</td></tr>
+    <tr><td class="d">116/7–8 共辦營隊</td><td>暑期營隊統一調度各區人力</td><td>每區至少派出 2 位輔導員或工作人員</td></tr>
+    <tr><td class="d">116/9–11 共辦大會師</td><td>大會師由各區分工承辦</td><td>每區認領一個環節（表演、論壇桌長、報到、場佈…）</td></tr>
+    <tr><td class="d">116/12 檢討</td><td>回饋表單＋各區回報</td><td>一個月內回覆檢討結果，調整下一年編制</td></tr>
+  </table></div>
+</section>
+
+<!-- 四、行事曆 -->
+<section id="s4">
+  <h2>四、對照 115 年度全真行事曆<small>來源：114.11.12 修正版</small></h2>
   <div class="grid2">
     <div>
       <h3>全真青年部（蕭仁德點傳師）暑期連辦 6 場</h3>
@@ -167,67 +275,69 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
   <h3>從行事曆看到的三件事</h3>
   <ul>
     <li><b>撞期：</b>大會師第二天和瑞周聯誼會同一天，全真點傳師要分身，116 年排期時要先避開。</li>
-    <li><b>人力重疊：</b>全真辦營隊和撐大會師的是同一批青年幹部，呼應回饋說的「能者過勞」「筷子不夠還要拆散」。</li>
-    <li><b>可以接的節點：</b>12/19 人才智庫研習營、116/3/14 忠恕點傳師研習會、每月第二週日的基礎忠恕點傳師班，都是兩邊點傳師一定會碰面的場合，不用另外再開會。</li>
+    <li><b>人力重疊：</b>全真辦營隊和撐大會師的是同一批青年幹部，呼應回饋說的「能者過勞」「筷子不夠還要拆散」。各區建制起來，才能把工作分出去。</li>
+    <li><b>可以接的節點：</b>12/19 人才智庫研習營、116/3/14 忠恕點傳師研習會、每月第二週日的基礎忠恕點傳師班，都是兩邊點傳師一定會碰面的場合。</li>
   </ul>
 </section>
 
-<!-- 四、提案 -->
-<section>
-  <h2>四、後學會這樣和忠恕青年道務點傳師們一起規劃</h2>
+<!-- 五、提案 -->
+<section id="s5">
+  <h2>五、後學會這樣和忠恕青年道務點傳師們一起規劃</h2>
   <ol class="plan">
-    <li><b>先回應，再規劃。</b>12 月內把回饋摘要回給各區窗口，說明哪些會改。有人寫「真心希望這些意見能得到回饋」——先回應，是把信任找回來的第一步。</li>
-    <li><b>一起把大會師重新定位。</b>建議分成兩層：主場留給 40 歲以下青年，用交流、論壇、表演為主；點傳師的傳承與勉勵集中在一段「傳承時間」。內容比例調成交流 ≥ 50%、上對下 ≤ 30%。</li>
-    <li><b>大會師之外，加辦小型會師。</b>每季一次、主題式、各區自由報名（不配額），由青年道務部點傳師輪流主持。那 14 位「想回區推動」的人就是種子，也能回應「兩年一次」和「不定期」的聲音。</li>
-    <li><b>人才共用一套系統。</b>全真營隊就是人才實作場；以 12/19 人才智庫研習營為起點，建立兩邊共用的人才名冊、培訓課程（團隊協作、活動專業）和回報機制，並授權給訓練完成的人接棒。</li>
-    <li><b>籌備提早、分工寫清楚。</b>日期提前一年定；表演和論壇引言人提前 3 個月定案；工作手冊、分工說明書提前 8 週發；電子手冊、座位圖提前 1 週發給窗口；回饋表單在當天中午就發。</li>
-    <li><b>保留做得好的。</b>報到系統、回饋表單、共融之夜的跨區桌邊活動、開閉幕青年表演，都納入青年道務部的長期資產，不要綁在個人帳號上。</li>
+    <li><b>先回應，再規劃。</b>12 月內把回饋摘要回給各區窗口，說明哪些會改。有人寫「真心希望這些意見能得到回饋」，先回應才能把信任找回來。</li>
+    <li><b>先建制，再辦活動。</b>116 年上半年先把各區的「區青年小組」建起來（見第三章）。全真先做出樣板，再和忠恕各單位交流，讓「集體領導、統一帶動」有骨架可依。</li>
+    <li><b>一起把大會師重新定位、分眾設計。</b>主場留給 40 歲以下青年，以交流、論壇、表演為主；傳承勉勵集中在一段。報名時先用問卷了解經驗程度，論壇依「新手／帶班幹部／學界」分桌，並加入實務 Q&amp;A。</li>
+    <li><b>大會師之外，加辦小型會師。</b>每季一次、各區輪值主辦、自由報名不配額。那些想「回區推動」的人就是種子，也能回應「兩年一次」和「不定期」的聲音。</li>
+    <li><b>人才共用一套系統。</b>全真營隊就是人才實作場；以 12/19 人才智庫研習營為起點，建立兩邊共用的人才庫、專長分組、培訓課程和回報機制，並授權給訓練完成的人接棒。鼓勵各區高中、大專青年參加基礎忠恕學界班。</li>
+    <li><b>籌備提早、分工寫清楚。</b>日期提前一年定；表演節目提前 3 個月定案，並在報名表加身高欄方便排站位；工作手冊提前 8 週發；電子手冊、座位圖、整潔分工提前 1 週發給窗口；回饋表單在當天中午就發。可以考慮改成兩個半天。</li>
+    <li><b>保留做得好的。</b>報到系統、回饋表單、各區分段主持、開閉幕青年表演、午餐的發放方式，都納入青年道務部的長期資產。</li>
   </ol>
 </section>
 
-<!-- 五、時程 -->
-<section>
-  <h2>五、116 年度共同規劃時程（草案）</h2>
-  <table>
+<!-- 六、時程 -->
+<section id="s6">
+  <h2>六、116 年度共同規劃時程（草案）</h2>
+  <div class="tw"><table>
     <tr><th>時間</th><th>要做的事</th><th>可搭的場合</th></tr>
     <tr><td class="d">115/12 下旬</td><td>全真 × 忠恕青年點傳師檢討會；回饋摘要回給各區</td><td>12/19 人才智庫研習營前後</td></tr>
-    <tr><td class="d">116/1</td><td>決定對象、名稱、頻率；訂出 116 大會師日期（避開瑞周聯誼會、中部法會）</td><td>1 月全真點傳師暨助理研習會</td></tr>
-    <tr><td class="d">116/2</td><td>成立聯合籌備小組：7 位願意籌備者＋各區窗口</td><td>春節後、3/7 聯合開班前</td></tr>
-    <tr><td class="d">116/3/14</td><td>公布年度青年道務計畫</td><td>忠恕點傳師及道務助理研習會</td></tr>
-    <tr><td class="d">116/3–6</td><td>第 1、2 場小型會師（主題：社區拓點、人才培育）</td><td>5 月忠恕青年跨組織線訪</td></tr>
-    <tr><td class="d">116/7–8</td><td>全真暑期營隊＝人才實作；不排大會師籌備工作</td><td>各育樂營、道學成長營</td></tr>
-    <tr><td class="d">116/8 底</td><td>表演節目、論壇引言人定案</td><td>—</td></tr>
-    <tr><td class="d">116/9</td><td>工作手冊、分工說明書發給全體工作人員</td><td>第 3 場小型會師</td></tr>
+    <tr><td class="d">116/1</td><td>決定大會師對象、名稱、頻率；訂 116 大會師日期（避開瑞周聯誼會、中部法會）；請各區提報「區青年小組」名單</td><td>1 月全真點傳師暨助理研習會</td></tr>
+    <tr><td class="d">116/2</td><td>第一次青年聯席會；成立聯合籌備小組</td><td>春節後、3/7 聯合開班前</td></tr>
+    <tr><td class="d">116/3/14</td><td>公布年度青年道務計畫與各區編制</td><td>忠恕點傳師及道務助理研習會</td></tr>
+    <tr><td class="d">116/3–6</td><td>每月聯席會＋月回報；第 1、2 場小型會師由輪值區主辦</td><td>5 月忠恕青年跨組織線訪</td></tr>
+    <tr><td class="d">116/7–8</td><td>暑期營隊各區共辦＝人才實作；不排大會師籌備工作</td><td>各育樂營、道學成長營</td></tr>
+    <tr><td class="d">116/8 底</td><td>表演節目、論壇引言人定案；各區認領大會師環節</td><td>—</td></tr>
+    <tr><td class="d">116/9</td><td>工作手冊、分工說明書發給全體工作人員；報名問卷分眾</td><td>第 3 場小型會師</td></tr>
     <tr><td class="d">116/10</td><td>場勘、彩排、網路與報到系統測試；電子手冊定稿</td><td>—</td></tr>
     <tr><td class="d">116/11</td><td>大會師（當天中午發回饋表單）</td><td>—</td></tr>
-    <tr><td class="d">116/12</td><td>一個月內回覆檢討結果</td><td>—</td></tr>
-  </table>
+    <tr><td class="d">116/12</td><td>一個月內回覆檢討結果；檢討各區編制</td><td>—</td></tr>
+  </table></div>
   <p class="muted">116 年行事曆目前只公布到 3 月，以上日期為建議，需對照正式行事曆調整。</p>
 </section>
 
-<!-- 六、待決定 -->
-<section>
-  <h2>六、需要兩邊點傳師一起拍板的三件事</h2>
+<!-- 七、待決定 -->
+<section id="s7">
+  <h2>七、需要兩邊點傳師一起拍板的四件事</h2>
   <div class="decide"><ol>
     <li><b>對象：</b>大會師是「青年主場」，還是「三代傳承」？若是後者，建議改名，讓期待一致。</li>
     <li><b>頻率：</b>每年辦大會師，還是兩年一次大會師＋每季小型會師？</li>
+    <li><b>建制：</b>各區「區青年小組」的編制與分攤比例，是否以全真分配標準比率為基礎？</li>
     <li><b>人才：</b>全真與地方的人才調度怎麼排優先順序，才不會「全真與地方衝突」？</li>
   </ol></div>
 </section>
 
-<!-- 七、意見牆 -->
-<section>
-  <h2>七、值得放在桌上討論的幾句回饋</h2>
-  <div class="q">「集體領導、集體帶動」不是口號，要騰出時間、空間讓幹部真正合力共辦。<span>天選區・參與學員</span></div>
+<!-- 八、意見牆 -->
+<section id="s8">
+  <h2>八、值得放在桌上討論的幾句回饋</h2>
   <div class="q">人才的工作，全真與地方衝突，很難圓滿。最好可以提前 1 年以上規劃。<span>天儲區・點傳師／道務助理</span></div>
-  <div class="q">在大會師之外規劃小型會師，地方青年主動報名，不刻意配額度。<span>至善區・工作人員</span></div>
-  <div class="q">針對參與年齡，應如同市場區隔後再企劃，較能引起共鳴。<span>天隆區・幹部</span></div>
+  <div class="q">希望活動的出發點，能真正以促進青年心靈成長為核心，而不只是為了呈現給長輩看。<span>天儲區・幹部</span></div>
+  <div class="q">不管什麼議題或活動，希望不要再大鍋炒；有些適合廣渡有緣，有些適合精緻化、重質不重量。<span>光輝區・點傳師／道務助理</span></div>
+  <div class="q">營隊是短期的集結，營隊外的時間，仍賴各班程延續熱力。<span>天選區・點傳師／道務助理</span></div>
   <div class="q">今天不帶動青年，10 年後就看不到青年。<span>天如區・點傳師／道務助理</span></div>
 </section>
 
-<!-- 八、各區回覆 -->
+<!-- 九、各區回覆 -->
 <section>
-  <h2>八、各區回覆數<small>可看哪一區還要再催</small></h2>
+  <h2>九、各區回覆數<small>可看哪一區還要再催</small></h2>
   <div class="bars" id="b-region"></div>
 </section>
 </main>
@@ -240,8 +350,8 @@ const REGIONS=["天如區","光輝區","天儲區","至善區","天龍區","天�
 const AGES=[["高中（含）以下","高中以下"],["大專","大專"],["社會青年（30 歲以下）","社青 ≤30"],["31～40 歲","31～40 歲"],["41 歲以上","41 歲以上"]];
 const DH=[["開場表演－前人愿行","前人愿行"],["報到流程","報到流程"],["大合唱－青春舞道","青春舞道"],["點傳師論壇","點傳師論壇"],["場地動線與指引","動線指引"],["心靈迴響","心靈迴響"],["青年論壇","青年論壇"]];
 const STAFF=[["事前分工與任務說明清楚","事前分工說明"],["彩排時間安排（11/28 下午）","彩排安排"],["現場聯繫與臨時應變","臨時應變"],["工作交流會（11/28 晚間）","工作交流會"],["用餐與休息安排","用餐休息"]];
-const WILL=[["回到所屬區域推動相關做法","回區推動"],["擔任工作人員","工作人員"],["參與籌備","參與籌備"],["擔任表演人員","表演人員"],["擔任論壇引言或分享","論壇引言"],["目前先不用","目前先不用"]];
-const SNAP_N=35, LOW=3.5;
+const WILL=[["回到所屬區域推動相關做法","回區推動"],["擔任工作人員","工作人員"],["擔任表演人員","表演人員"],["參與籌備","參與籌備"],["擔任論壇引言或分享","論壇引言"],["目前先不用","目前先不用"]];
+const SNAP_N=63, LOW=3.5;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -251,6 +361,10 @@ const avg=(rows,k)=>{const a=rows.map(r=>num(r[k])).filter(x=>x!=null);return a.
 const f2=v=>v==null?"–":v.toFixed(2);
 const pc=(a,b)=>b?Math.round(a/b*100)+"%":"–";
 const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};
+const reg=r=>(r["區域"]||"").startsWith("其他")?"其他":(r["區域"]||"");
+const isWill=r=>split(r["願意投入"]).some(x=>x!=="目前先不用");
+const isYoung=r=>r["年齡層"]&&r["年齡層"]!=="41 歲以上";
+const isLead=r=>/點傳師|幹部/.test(r["身分"]||"");
 
 function bars(id,list,{score=false,max}={}){
   const m=max||Math.max(1,...list.map(x=>x.v||0));
@@ -289,7 +403,7 @@ function render(R){
   const cr=avg(R,"共融之夜_整體滿意度"), dh=avg(R,"大會師_整體滿意度");
   const ageCnt=AGES.map(([k])=>R.filter(r=>r["年齡層"]===k).length);
   const ageN=ageCnt.reduce((a,b)=>a+b,0);
-  const willing=R.filter(r=>split(r["願意投入"]).some(x=>x!=="目前先不用")).length;
+  const willing=R.filter(isWill).length;
   set("k-n",N+" 份"); set("k-cr",f2(cr.v)); set("k-dh",f2(dh.v));
   set("k-young",pc(ageCnt[0]+ageCnt[1]+ageCnt[2]+ageCnt[3],ageN)); set("k-will",willing+" 人");
 
@@ -305,7 +419,9 @@ function render(R){
 
   const st=STAFF.map(([k,l])=>({k:l,...avg(R,"籌備_"+k)}));
   bars("b-staff",st,{score:true,max:5});
-  set("s-staff",f2(st[0].v)); set("s-reh",f2(st[1].v));
+  const lowSt=st.filter(x=>x.v!=null).sort((a,b)=>a.v-b.v)[0];
+  set("s-stafflow",lowSt?"「"+lowSt.k+"」":"–");
+  set("s-staff",f2(st[0].v)); set("s-resp",f2(st[2].v));
 
   set("s-cr",f2(cr.v));
 
@@ -316,11 +432,20 @@ function render(R){
   const fc=s=>fq.filter(r=>String(r["舉辦頻率"]).startsWith(s)).length;
   set("s-y1",pc(fc("每年"),fq.length)); set("s-y2",pc(fc("兩年"),fq.length)); set("s-yx",pc(fc("不定期"),fq.length));
 
-  const reg=r=>(r["區域"]||"").startsWith("其他")?"其他":(r["區域"]||"");
+  // 各區體檢
+  const rowsHtml=REGIONS.map(g=>{
+    const G=R.filter(r=>reg(r)===g); if(!G.length&&g==="其他")return "";
+    const n=G.length, d=avg(G,"大會師_整體滿意度");
+    const back=G.filter(r=>split(r["願意投入"]).includes("回到所屬區域推動相關做法")).length;
+    const low=d.v!=null&&d.v<4;
+    return `<tr><td>${g}${g==="育樂營"?' <span class="tag">跨區團隊</span>':""}</td><td class="c${n<3?" lowc":""}">${n}</td><td class="c">${G.filter(isYoung).length}</td><td class="c">${G.filter(isLead).length}</td><td class="c">${G.filter(isWill).length}</td><td class="c">${back}</td><td class="c${low?" lowc":""}">${f2(d.v)}</td></tr>`;
+  }).join("");
+  document.querySelector("#t-region tbody").innerHTML=rowsHtml;
+
   bars("b-region",REGIONS.map(g=>{const c=R.filter(r=>reg(r)===g).length;return{k:g,v:c,sub:pc(c,N)}}));
 
   const d=$("drift");
-  if(N-SNAP_N>=10){d.style.display="block";d.textContent=`回覆已從 ${SNAP_N} 份增加到 ${N} 份，數字已自動更新；文字分析是依 ${SNAP_N} 份撰寫，若比例變化大，建議重新檢視結論。`}
+  if(N-SNAP_N>=15){d.style.display="block";d.textContent=`回覆已從 ${SNAP_N} 份增加到 ${N} 份，數字已自動更新；文字分析是依 ${SNAP_N} 份撰寫，若比例變化大，建議重新檢視結論。`}
   else d.style.display="none";
 }
 
