@@ -94,7 +94,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
   </div>
 </div></header>
 <nav><div class="in">
-  <a href="#s1">結論</a><a href="#s2">五個訊號</a><a href="#s3">各區建制與共辦</a><a href="#s4" class="new">116 行事曆</a><a href="#s5">提案</a><a href="#s6">時程</a><a href="#s7">待拍板</a><a href="#s8">回饋摘錄</a>
+  <a href="#s1">結論</a><a href="#s2">五個訊號</a><a href="#s3">各區建制與共辦</a><a href="#s4" class="new">116 行事曆</a><a href="#s5">提案</a><a href="#s6">時程</a><a href="#s7">待拍板</a><a href="#s8">回饋摘錄</a><a href="#s9" class="new">各區回覆率</a>
 </div></nav>
 
 <main id="main">
@@ -224,8 +224,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
 
   <h3>4. 各區現況體檢<small class="muted">（依回饋表單即時計算，用來找各區的種子人選，不是評比）</small></h3>
   <div class="tw"><table id="t-region">
-    <thead><tr><th>區域</th><th class="c">回覆數</th><th class="c">40 歲以下</th><th class="c">點傳師／幹部</th><th class="c">願意投入</th><th class="c">回區推動</th><th class="c">大會師滿意度</th></tr></thead>
-    <tbody><tr><td colspan="7" class="muted">讀取中…</td></tr></tbody>
+    <thead><tr><th>區域</th><th class="c">到場</th><th class="c">回覆數</th><th class="c">回覆率</th><th class="c">40 歲以下</th><th class="c">點傳師／幹部</th><th class="c">願意投入</th><th class="c">回區推動</th><th class="c">大會師滿意度</th></tr></thead>
+    <tbody><tr><td colspan="9" class="muted">讀取中…</td></tr></tbody>
   </table></div>
   <p class="muted">「願意投入」與「回區推動」的名單在幹部看板可查，請各區窗口從名單中邀請組長人選。回覆少的區，不代表沒有人，而是先要把窗口建起來。</p>
 
@@ -370,9 +370,11 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
 </section>
 
 <!-- 九、各區回覆 -->
-<section>
-  <h2>九、各區回覆數<small>可看哪一區還要再催</small></h2>
+<section id="s9">
+  <h2>九、各區回覆率<small>回覆數 ÷ 11/29 大會師到場人數，可看哪一區還要再催</small></h2>
+  <p>全真整體：<span class="num" id="r-all">–</span>。低於全真整體回覆率的區標示 <span class="tag w">待催</span>。</p>
   <div class="bars" id="b-region"></div>
+  <p class="muted">到場人數依「論壇分組名單（11/27 定稿）」的區別，扣除「出席率核對表」中的未到者推算，全真合計約 203 人。點傳師、工作人員、只參加共融之夜的人沒有完全分區，所以回覆率是近似值。</p>
 </section>
 </main>
 
@@ -386,6 +388,9 @@ const DH=[["開場表演－前人愿行","前人愿行"],["報到流程","報到
 const STAFF=[["事前分工與任務說明清楚","事前分工說明"],["彩排時間安排（11/28 下午）","彩排安排"],["現場聯繫與臨時應變","臨時應變"],["工作交流會（11/28 晚間）","工作交流會"],["用餐與休息安排","用餐休息"]];
 const WILL=[["回到所屬區域推動相關做法","回區推動"],["擔任工作人員","工作人員"],["擔任表演人員","表演人員"],["參與籌備","參與籌備"],["擔任論壇引言或分享","論壇引言"],["目前先不用","目前先不用"]];
 const SNAP_N=63, LOW=3.5;
+// 11/29 大會師全真各區到場人數（論壇分組名單 11/27 定稿 − 未到名單推算）
+const ATTEND={"天如區":41,"光輝區":33,"天儲區":30,"至善區":23,"天龍區":12,"天選區":18,"德容區":15,"天隆區":9,"參健區":11,"育樂營":10};
+const ATTEND_ALL=203;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -472,11 +477,16 @@ function render(R){
     const n=G.length, d=avg(G,"大會師_整體滿意度");
     const back=G.filter(r=>split(r["願意投入"]).includes("回到所屬區域推動相關做法")).length;
     const low=d.v!=null&&d.v<4;
-    return `<tr><td>${g}${g==="育樂營"?' <span class="tag">跨區團隊</span>':""}</td><td class="c${n<3?" lowc":""}">${n}</td><td class="c">${G.filter(isYoung).length}</td><td class="c">${G.filter(isLead).length}</td><td class="c">${G.filter(isWill).length}</td><td class="c">${back}</td><td class="c${low?" lowc":""}">${f2(d.v)}</td></tr>`;
+    const a=ATTEND[g], rate=a?n/a:null, lowR=rate!=null&&rate<N/ATTEND_ALL;
+    return `<tr><td>${g}${g==="育樂營"?' <span class="tag">跨區團隊</span>':""}</td><td class="c">${a||"–"}</td><td class="c">${n}</td><td class="c${lowR?" lowc":""}">${rate==null?"–":Math.round(rate*100)+"%"}</td><td class="c">${G.filter(isYoung).length}</td><td class="c">${G.filter(isLead).length}</td><td class="c">${G.filter(isWill).length}</td><td class="c">${back}</td><td class="c${low?" lowc":""}">${f2(d.v)}</td></tr>`;
   }).join("");
   document.querySelector("#t-region tbody").innerHTML=rowsHtml;
 
-  bars("b-region",REGIONS.map(g=>{const c=R.filter(r=>reg(r)===g).length;return{k:g,v:c,sub:pc(c,N)}}));
+  const allRate=N/ATTEND_ALL;
+  set("r-all",`${N} 份 ÷ 到場 ${ATTEND_ALL} 人 ＝ ${Math.round(allRate*100)}%`);
+  const rl=REGIONS.filter(g=>ATTEND[g]).map(g=>{const c=R.filter(r=>reg(r)===g).length;return{g,c,a:ATTEND[g],r:c/ATTEND[g]}}).sort((x,y)=>y.r-x.r);
+  $("b-region").innerHTML=rl.map(x=>{const low=x.r<allRate;
+    return `<div class="bar${low?" low":""}"><div>${esc(x.g)}${low?' <span class="tag w">待催</span>':""}</div><div class="tr"><i style="width:${Math.min(100,x.r*100)}%"></i></div><div class="v">${Math.round(x.r*100)}% <span class="muted">${x.c}/${x.a}</span></div></div>`}).join("");
 
   const d=$("drift");
   if(N-SNAP_N>=15){d.style.display="block";d.textContent=`回覆已從 ${SNAP_N} 份增加到 ${N} 份，數字已自動更新；文字分析是依 ${SNAP_N} 份撰寫，若比例變化大，建議重新檢視結論。`}
