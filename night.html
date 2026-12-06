@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>116 全真共融之夜｜規劃建議</title>
+<style>
+:root{--ink:#2a2420;--sub:#6b6058;--line:#eadfd2;--bg:#faf6f0;--card:#fff;--brand:#b5532b;--brand2:#fbeee4;--warn:#c0572b;--warnbg:#fdf1ea;--ok:#3d8b5a;--okbg:#eaf6ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{background:var(--brand);color:#fff;padding:28px 20px 22px}
+header .in,main,nav .in{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:26px;letter-spacing:.04em}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.status button{background:#fff;color:var(--brand);border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}
+.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px 20px;font-size:14px}
+nav a{white-space:nowrap;color:var(--sub);text-decoration:none;padding:4px 10px;border-radius:999px}
+nav a:hover{background:var(--brand2);color:var(--brand)}
+nav a.new{color:var(--warn);font-weight:700}
+main{padding:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:52px}
+section.focus{border:2px solid var(--brand)}
+h2{margin:0 0 12px;font-size:20px;color:var(--brand)}
+h2 small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px}
+h3{margin:20px 0 6px;font-size:16px}
+.lead{font-size:18px;font-weight:700;margin:0 0 6px}
+.muted{color:var(--sub);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--brand2);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--sub)}
+.sig{border-left:4px solid var(--brand);padding:6px 0 6px 14px;margin:14px 0}
+.sig.warn{border-color:var(--warn)}
+.sig.good{border-color:var(--ok)}
+.sig .t{font-weight:700}
+.num{font-weight:800;color:var(--brand)}
+.warn .num{color:var(--warn)}
+.good .num{color:var(--ok)}
+.bars{margin:8px 0}
+.bar{display:grid;grid-template-columns:140px 1fr 70px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bar .tr{background:#edf1f2;border-radius:6px;height:12px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.bar.low .tr i{background:var(--warn)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--brand2);font-weight:700;white-space:nowrap}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--warnbg)}
+.lowc{color:var(--warn);font-weight:700}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;background:var(--brand2);color:var(--brand)}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+ol.plan>li{margin:0 0 12px}
+ol.plan b{color:var(--brand)}
+.q{background:#fafbfb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.q span{display:block;color:var(--sub);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--brand2);border-radius:12px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:16px;color:var(--brand)}
+.box ul{margin:0;padding-left:18px;font-size:14px}
+.org{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
+.org .lv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.org .n{border:1.5px solid var(--brand);border-radius:10px;padding:6px 12px;font-size:14px;background:#fff;text-align:center}
+.org .n.top{background:var(--brand);color:#fff}
+.org .n small{display:block;color:var(--sub);font-size:12px}
+.org .n.top small{color:#d9eef2}
+.org .ar{color:var(--sub);font-size:13px}
+.decide{background:var(--warnbg);border-radius:12px;padding:14px 18px}
+.decide li{margin:6px 0}
+.banner{display:none;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:14px}
+.keybox{max-width:420px;margin:60px auto;text-align:center}
+.keybox input{font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:220px}
+.keybox button{font-size:16px;padding:8px 16px;border:0;border-radius:8px;background:var(--brand);color:#fff;margin-left:6px;cursor:pointer}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 20px 40px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 60px}section{padding:18px 16px}header h1{font-size:21px}}
+@media print{header{background:#fff;color:var(--ink)}.status button,nav{display:none}section{break-inside:avoid}}
+.seg{display:grid;grid-template-columns:96px 1fr;gap:0 14px;border-top:1px solid var(--line);padding:14px 0}
+.seg:first-of-type{border-top:0}
+.seg .tm{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;font-size:14px;line-height:1.5}
+.seg .tm small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+.seg h4{margin:0 0 4px;font-size:17px}
+.seg .sc{font-size:13px;color:var(--sub);margin:0 0 4px}
+.seg .sc b{color:var(--ink);font-size:15px}
+.seg .fb{font-size:14px;margin:2px 0}
+.seg .nx{font-size:15px;margin:6px 0 0;background:var(--brand2);border-radius:8px;padding:6px 10px}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.st.keep{background:var(--okbg);color:var(--ok)}
+.st.fix{background:var(--warnbg);color:var(--warn)}
+.st.new{background:#eef0fb;color:#4b57a6}
+@media (max-width:720px){.seg{grid-template-columns:1fr}.seg .tm{margin-bottom:4px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>116 全真共融之夜・規劃建議</h1>
+  <p>依 115 年 11/28 共融之夜的活動流程與回饋表單整理｜融和共辦・交流共好</p>
+  <div class="status">
+    <span class="pill" id="upd">讀取中…</span>
+    <button id="reload">↻ 立即更新</button>
+  </div>
+</div></header>
+<nav><div class="in">
+  <a href="#n1">結論</a><a href="#n2">逐段回顧與建議</a><a href="#n3">場地與天氣</a><a href="#n4">明年流程草案</a><a href="#n5">籌備時程</a><a href="#n6">待拍板</a>
+</div></nav>
+
+<main id="main">
+
+<section id="n1" class="focus">
+  <h2>一、一句話結論</h2>
+  <p class="lead">共融之夜的「隨機就坐、各區分段主持、邊吃邊玩」做出了跨區交流的效果，明年保留骨架；要調整的是<b>先吃再玩</b>、<b>保暖與音響</b>，以及<b>摸彩改成「小獎多、大獎少」</b>。</p>
+  <div class="kpis">
+    <div class="kpi"><b id="k-n">–</b><span>共融之夜 填寫人數</span></div>
+    <div class="kpi"><b id="k-all">–</b><span>整體滿意度（/5）</span></div>
+    <div class="kpi"><b id="k-top">–</b><span>最高分環節</span></div>
+    <div class="kpi"><b id="k-low">–</b><span>最低分環節</span></div>
+  </div>
+  <p class="muted">分析文字依 12/06 22:37 的回饋（共融之夜 62 人評分）撰寫；分數會跟著表單即時更新。</p>
+</section>
+
+<section id="n2">
+  <h2>二、依今年流程逐段回顧與明年建議</h2>
+  <p class="muted"><span class="st keep">保留</span> 做得好、照做　<span class="st fix">調整</span> 要改　<span class="st new">新增</span> 明年加入</p>
+
+  <div class="seg"><div class="tm">18:00–18:20<small>20 分</small></div><div>
+    <h4>入場報到・隨機就坐<span class="st keep">保留</span></h4>
+    <p class="fb">抽座位號打散區域和班別，回饋中有人寫「可以認識其他單位的學長很好」「認識更多全真其他單位學長」。</p>
+    <p class="nx">明年：照樣隨機就坐；桌長名單和每桌的「口袋題目」提早一週發給桌長。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">18:20–18:30<small>10 分</small></div><div>
+    <h4>點傳師開場<span class="st keep">保留</span></h4>
+    <p class="nx">明年：維持 10 分鐘，簡短歡迎與勉勵，讓大家盡快開飯。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">18:30–18:35<small>5 分</small></div><div>
+    <h4>開場舞<span class="st fix">調整</span></h4>
+    <p class="sc">分數 <b id="s-open">–</b></p>
+    <p class="fb">回饋：開場太短、結束得有點錯愕；也有點傳師建議「表演可以多一點」。</p>
+    <p class="nx">明年：開場表演加長到 8～10 分鐘，或在晚會中段再安排一段各區青年表演。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">18:35–20:40<small>分三段</small></div><div>
+    <h4>自助燒烤 I・II・III<span class="st fix">調整</span></h4>
+    <p class="sc">分數 <b id="s-bbq">–</b></p>
+    <p class="fb">大家吃得開心、滿足；但烤肉要專心顧，又同時有桌邊活動，兩頭忙。也有人反映風大很冷、瓦斯火勢偏大容易燒焦；同桌有小孩的家長無法參與活動。</p>
+    <p class="nx">明年：<b>先吃再玩</b>——開場後留 40 分鐘專心用餐，不排遊戲；評估改成火鍋或備好的餐點；每桌指定一位「烤肉手」，活動前檢查瓦斯爐火力。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">19:00–19:30<small>30 分</small></div><div>
+    <h4>桌邊活動一：支援前線<span class="st fix">調整</span></h4>
+    <p class="sc">分數 <b id="s-a1">–</b>（三個活動中最低）</p>
+    <p class="fb">回饋：烤盤傳熱快、要顧火，不適合跑動找東西的遊戲，「有點危險」。</p>
+    <p class="nx">明年：移到用餐結束、收掉烤爐之後；或改成不用離開座位的遊戲。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">19:30–19:50<small>20 分</small></div><div>
+    <h4>桌邊認識<span class="st fix">調整</span></h4>
+    <p class="fb">回饋：想要「多一點讓彼此青年互動的時間」，也可以「聽聽大家在整合或是青年班程上遇到的狀況」。</p>
+    <p class="nx">明年：改成「各區青年近況分享」小桌談 15～20 分鐘，桌長用固定的三個題目帶，例如：你們區最近在做什麼？遇到什麼困難？想跟哪一區一起辦？</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">19:50–20:20<small>30 分</small></div><div>
+    <h4>桌邊活動二：猜歌遊戲<span class="st keep">保留</span></h4>
+    <p class="sc">分數 <b id="s-a2">–</b>（三個活動中最高）</p>
+    <p class="nx">明年：保留，可以加入道場歌曲或各區自選曲。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">20:40–21:15<small>35 分</small></div><div>
+    <h4>桌邊活動三：比手畫腳・大合唱〈青春舞道〉<span class="st fix">調整</span></h4>
+    <p class="sc">分數 <b id="s-a3">–</b></p>
+    <p class="fb">回饋：後排的組別比較難看到主持人。</p>
+    <p class="nx">明年：主持人站在場地中央，桌子圍成一圈；或在兩側加投影畫面，讓後排也看得到。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">20:20 起<small>普獎＋大獎</small></div><div>
+    <h4>摸彩<span class="st fix">調整</span></h4>
+    <p class="sc">分數 <b id="s-draw">–</b></p>
+    <p class="fb">很吸引人；但也有人擔心獎品太大手筆，以後很難再更高；也有人建議「小獎可以多一點大家比較有參與感」。</p>
+    <p class="nx">明年：總預算不增加，<b>降低大獎、增加小獎數量</b>，讓更多桌有人中獎；摸彩資格規則沿用。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">各段<small>主持群</small></div><div>
+    <h4>各區分段主持<span class="st keep">保留</span></h4>
+    <p class="fb">桌長回饋：「每Part的主持群，都很棒！讓各區的前賢，有機會討論互動活動如何呈現，分工合作主持每Part，互相學習，壓力也不會太大！」</p>
+    <p class="nx">明年：繼續由各區輪流認領一個 Part 主持，這就是「共辦」最好的練習場。</p>
+  </div></div>
+
+  <div class="seg"><div class="tm">21:15–21:30<small>15 分</small></div><div>
+    <h4>點傳師結語・大合照・環境整理<span class="st keep">保留</span></h4>
+    <p class="nx">明年：原地大合照照舊；環境整理分工在活動前一週公布到各桌。</p>
+  </div></div>
+</section>
+
+<section id="n3">
+  <h2>三、場地與天氣<small>分數即時更新</small></h2>
+  <div class="bars" id="b-venue"></div>
+  <ul>
+    <li><b>燈光：</b>燈條很有氣氛，保留。</li>
+    <li><b>音響：</b>場地三項中分數最低；有人建議「音響組可以多放一些工作人員因應臨時狀況」。明年音響組至少 2 人，請道院音響專責同修在現場。</li>
+    <li><b>天氣：</b>好幾位反映 11 月晚上在廣場風大、很冷。明年準備擋風布或改在室內／有遮蔽的場地，報名通知提醒帶外套，現場加熱飲；也有人建議改在忠恕道院辦。</li>
+  </ul>
+</section>
+
+<section id="n4" class="focus">
+  <h2>四、116 年流程草案（先吃再玩版）</h2>
+  <div class="tw"><table>
+    <tr><th>時間</th><th>內容</th><th>和今年比</th></tr>
+    <tr><td class="d">18:00–18:20</td><td>入場報到・隨機就坐（桌長招呼、填摸彩券）</td><td>同</td></tr>
+    <tr><td class="d">18:20–18:30</td><td>點傳師開場</td><td>同</td></tr>
+    <tr><td class="d">18:30–18:40</td><td>開場表演（加長）</td><td class="lowc">5 → 10 分</td></tr>
+    <tr><td class="d">18:40–19:20</td><td>用餐時間：專心吃、自然認識，不排遊戲</td><td class="lowc">先吃再玩</td></tr>
+    <tr><td class="d">19:20–19:40</td><td>各區青年近況分享（小桌談）</td><td class="lowc">桌邊認識改版</td></tr>
+    <tr><td class="d">19:40–20:10</td><td>桌邊活動一（不用離座）＋小獎摸彩</td><td class="lowc">小獎增加</td></tr>
+    <tr><td class="d">20:10–20:40</td><td>桌邊活動二：猜歌遊戲＋小獎摸彩</td><td>同</td></tr>
+    <tr><td class="d">20:40–21:10</td><td>桌邊活動三：比手畫腳＋大獎摸彩＋大合唱</td><td class="lowc">主持人站中央</td></tr>
+    <tr><td class="d">21:10–21:30</td><td>點傳師結語・大合照</td><td>同</td></tr>
+    <tr><td class="d">21:30</td><td>環境整理</td><td>同</td></tr>
+  </table></div>
+  <p class="muted">每個 Part 由一個區認領主持；如果餐點改成火鍋或餐盒，用餐時間可縮短 10 分鐘，留給小桌談。</p>
+</section>
+
+<section id="n5">
+  <h2>五、籌備時程建議</h2>
+  <div class="tw"><table>
+    <tr><th>時間</th><th>要完成的事</th></tr>
+    <tr><td class="d">116/6 前</td><td>決定場地、餐點形式（燒烤／火鍋／餐盒）和天候備案</td></tr>
+    <tr><td class="d">116/8 底</td><td>各區認領主持 Part；摸彩獎品與預算定案</td></tr>
+    <tr><td class="d">116/10</td><td>活動彩排、音響與燈光測試、桌長名單</td></tr>
+    <tr><td class="d">活動前 1 週</td><td>桌長流程、口袋題目、環境整理分工發給各區窗口</td></tr>
+    <tr><td class="d">活動當晚</td><td>回饋表單 QR code 在結語時發出，當晚就能填</td></tr>
+  </table></div>
+  <p class="muted">116 年大會師排在 11/27–28；共融之夜是否同樣放在大會師前一晚，待點傳師確認。</p>
+</section>
+
+<section id="n6">
+  <h2>六、需要點傳師拍板的四件事</h2>
+  <div class="decide"><ol>
+    <li><b>場地：</b>續辦全真道院祖師殿前廣場（加擋風、保暖），還是改室內或忠恕道院？</li>
+    <li><b>餐點：</b>續辦自助燒烤，還是改火鍋或備好的餐點，讓大家能專心交流？</li>
+    <li><b>摸彩：</b>總預算多少？大獎和小獎的比例怎麼分？</li>
+    <li><b>主持：</b>明年由哪幾區認領各 Part 主持？</li>
+  </ol></div>
+</section>
+</main>
+
+<footer>基礎忠恕青年道務部・忠恕青年｜僅供點傳師、道務助理及各區窗口參考，請勿轉傳<br>本頁不顯示姓名與聯絡方式；引用的回饋為填寫者原句或節錄</footer>
+
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbx2-0P7P3C2XWqrzfSBD0PI7reBrjRdIIfz35Y6k3MMIdtBUfDawvS0Dx64FIIntEY/exec";
+const LOW=3.5;
+const ITEMS=[["開場表演","開場舞"],["自助燒烤（餐點與流程）","自助燒烤"],["活動一：支援前線","支援前線"],["活動二：猜歌遊戲","猜歌遊戲"],["活動三：比手劃腳","比手畫腳"],["摸彩活動","摸彩"]];
+const VENUE=[["場地燈光","燈光"],["場地投影","投影"],["場地音響","音響"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(v);return n>=1&&n<=5?n:null};
+const avg=(rows,k)=>{const a=rows.map(r=>num(r[k])).filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+const f2=v=>v==null?"–":v.toFixed(2);
+const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};
+function getKey(){
+  const h=(location.hash.match(/k=([^&]+)/)||[])[1];
+  if(h){try{localStorage.setItem("zyk",h)}catch(e){}return h}
+  try{return localStorage.getItem("zyk")||""}catch(e){return ""}
+}
+function askKey(msg){
+  $("main").innerHTML=`<div class="keybox"><p>${msg||"請輸入回饋看板的密碼（看板網址 #k= 後面那段）"}</p><input id="kin" type="password"><button id="kgo">開啟</button></div>`;
+  $("kgo").onclick=()=>{const v=$("kin").value.trim();if(v){location.hash="k="+v;location.reload()}};
+}
+async function load(){
+  const KEY=getKey(); if(!KEY){askKey();return}
+  const btn=$("reload"); btn.disabled=true; btn.textContent="讀取中…";
+  try{
+    const r=await fetch(GAS_URL+"?action=list&k="+encodeURIComponent(KEY)+"&t="+Date.now());
+    const j=await r.json();
+    if(!j.ok){ if(j.msg==="key"){try{localStorage.removeItem("zyk")}catch(e){} askKey("密碼不正確，請重新輸入");return} throw 0 }
+    const rows=j.rows.filter(r=>!String(r["送出編號"]||"").startsWith("TEST")&&!String(r["身分"]||"").includes("測試資料")&&r["共融之夜_整體滿意度"]);
+    render(rows); set("upd","資料更新於 "+j.now);
+  }catch(e){ set("upd","讀取失敗，請稍後按「立即更新」"); }
+  btn.disabled=false; btn.textContent="↻ 立即更新";
+}
+function render(R){
+  set("k-n",R.length+" 人"); set("k-all",f2(avg(R,"共融之夜_整體滿意度")));
+  const sc=ITEMS.map(([k,l])=>({l,v:avg(R,"共融之夜_"+k)})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);
+  if(sc.length){ set("k-top",sc[0].l+" "+f2(sc[0].v)); set("k-low",sc[sc.length-1].l+" "+f2(sc[sc.length-1].v)); }
+  const g=k=>f2(avg(R,"共融之夜_"+k));
+  set("s-open",g("開場表演")); set("s-bbq",g("自助燒烤（餐點與流程）")); set("s-a1",g("活動一：支援前線"));
+  set("s-a2",g("活動二：猜歌遊戲")); set("s-a3",g("活動三：比手劃腳")); set("s-draw",g("摸彩活動"));
+  $("b-venue").innerHTML=VENUE.map(([k,l])=>{const v=avg(R,"共融之夜_"+k);
+    return `<div class="bar${v!=null&&v<LOW?" low":""}"><div>${esc(l)}</div><div class="tr"><i style="width:${v?v/5*100:0}%"></i></div><div class="v">${f2(v)}</div></div>`}).join("");
+}
+$("reload").onclick=load;
+load();
+</script>
+<script src="/quanzhen-youth-hub/opinion.js" data-board="116 共融之夜 規劃建議"></script>
+</body>
+</html>
