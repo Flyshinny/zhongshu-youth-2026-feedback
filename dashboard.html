@@ -268,6 +268,8 @@ function render(){
     <div class="card"><h3>願意投入的項目<span class="avg">可複選</span></h3>${bars([...INVEST, "目前先不用"].map(g => ({k: g, v: count(rows, "願意投入", g)})))}</div>
   </div>
 
+  ${(!F.region || F.region === "育樂營") ? yuleSec() : ""}
+
   <h2 class="sec">意見牆<small>不顯示姓名・可搜尋關鍵字</small></h2>
   <div class="tabs">${NOTES.map(([k, l]) => `<button data-tab="${k}" class="${k === TAB ? "on" : ""}">${l}<em>${rows.filter(r => (r[k] || "").trim()).length}</em></button>`).join("")}</div>
   <input class="search" id="q" placeholder="搜尋關鍵字，例如：營隊、社區、時間" value="${esc(Q)}">
@@ -289,6 +291,43 @@ function render(){
   const qi = document.getElementById("q");
   qi.oninput = () => { Q = qi.value; wall(rows); };
   wall(rows);
+}
+/* ---------- 育樂營專區（跨區團隊，和其他各區對照） ---------- */
+const YCMP = [["共融之夜","整體滿意度"],["共融之夜","開場表演"],["共融之夜","自助燒烤（餐點與流程）"],["共融之夜","活動一：支援前線"],["共融之夜","活動二：猜歌遊戲"],["共融之夜","活動三：比手劃腳"],["共融之夜","摸彩活動"],
+              ["大會師","整體滿意度"],["大會師","青年論壇"],["大會師","心靈迴響"],["大會師","點傳師論壇"],["大會師","開場表演－前人愿行"],["大會師","大合唱－青春舞道"],
+              ["籌備","事前分工與任務說明清楚"],["籌備","現場聯繫與臨時應變"]];
+function yuleSec(){
+  const Y = ALL.filter(r => regionOf(r) === "育樂營"), O = ALL.filter(r => regionOf(r) !== "育樂營");
+  if (!Y.length) return "";
+  const yw = Y.filter(r => split(r["願意投入"]).some(v => v !== "目前先不用")).length;
+  const cell = v => `<td style="text-align:center;padding:5px 6px;${v != null && v < LOW ? "color:#c0572b;font-weight:700" : ""}">${fmt(v)}</td>`;
+  let last = "";
+  const tr = YCMP.map(([g, it]) => {
+    const head = g !== last ? `<tr><th colspan="3" style="text-align:left;padding:8px 6px 4px;color:var(--mute,#667)">${g}</th></tr>` : ""; last = g;
+    return head + `<tr style="border-top:1px solid #e6ecec"><td style="padding:5px 6px">${esc(it.replace(/^活動.：/, ""))}</td>${cell(avg(Y, g + "_" + it).v)}${cell(avg(O, g + "_" + it).v)}</tr>`;
+  }).join("");
+  const keyHash = KEY ? "#k=" + KEY : "";
+  return `<h2 class="sec">育樂營專區<small>全真跨區團隊・${Y.length} 份回覆・份數少，數字只當參考</small></h2>
+  <div class="kpis">
+    <div class="kpi"><div class="l">育樂營回覆</div><div class="v">${Y.length}<small>份</small></div><div class="s">到場約 10 人</div></div>
+    <div class="kpi"><div class="l">共融之夜 整體</div><div class="v">${fmt(avg(Y, "共融之夜_整體滿意度").v)}<small>/ 5</small></div><div class="s">其他各區 ${fmt(avg(O, "共融之夜_整體滿意度").v)}</div></div>
+    <div class="kpi"><div class="l">大會師 整體</div><div class="v">${fmt(avg(Y, "大會師_整體滿意度").v)}<small>/ 5</small></div><div class="s">其他各區 ${fmt(avg(O, "大會師_整體滿意度").v)}</div></div>
+    <div class="kpi"><div class="l">願意投入下一屆</div><div class="v">${yw}<small>人</small></div><div class="s">已在承擔育樂營</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>各環節分數<span class="avg">育樂營 vs. 其他各區・低於 ${LOW} 標紅</span></h3>
+      <table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:5px 6px">環節</th><th style="padding:5px 6px">育樂營</th><th style="padding:5px 6px">其他各區</th></tr>${tr}</table></div>
+    <div class="card"><h3>重點分析</h3>
+      <ul style="margin:0;padding-left:20px;line-height:1.8">
+        <li><b>共融之夜分數最低的是「支援前線」和「開場表演」：</b>烤肉要專心顧，不適合同時玩跑動遊戲；開場太短。建議先吃再玩、活動移到中後段。</li>
+        <li><b>青年論壇覺得倉促：</b>專題分享很好，但時間給得太少。</li>
+        <li><b>育樂營是全真跨區團隊，不是一個「區」：</b>名單和報表建議改列「全真跨區團隊」。</li>
+        <li><b>人才價值：</b>輔導員培訓紮實，能把各區青年集合起來培養，也讓道三代回到道場；建議和各區「接力」，培訓後回區帶班。</li>
+        <li><b>投入：</b>他們已經在扛育樂營，不宜再加派大會師工作，要把育樂營本身算成對青年道務的投入。</li>
+      </ul>
+      <p style="margin:10px 0 0"><a href="yule.html${keyHash}">看育樂營完整分析與問卷原文 ›</a>　<a href="plan4.html${keyHash}">共同規劃（含育樂營專章）›</a></p>
+    </div>
+  </div>`;
 }
 function wall(rows){
   const q = Q.trim();
