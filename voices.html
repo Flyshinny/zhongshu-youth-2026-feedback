@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>大會師意見回饋｜分類匯整</title>
+<style>
+:root{--ink:#2a2420;--sub:#6b6058;--line:#eadfd2;--bg:#f6f4fa;--card:#fff;--brand:#5b4a9e;--brand2:#eeebf8;--warn:#c0572b;--warnbg:#fdf1ea;--ok:#3d8b5a;--okbg:#eaf6ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{background:var(--brand);color:#fff;padding:26px 20px 20px}
+header .in,main,nav .in{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:clamp(24px,6.4vw,30px);letter-spacing:.04em;line-height:1.35}
+header .ln{display:inline-block;white-space:nowrap}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.back{color:#fff;opacity:.85;font-size:13px;text-decoration:none}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.status button{background:#fff;color:var(--brand);border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}
+.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px 20px;font-size:14px}
+nav a{white-space:nowrap;color:var(--sub);text-decoration:none;padding:4px 10px;border-radius:999px}
+nav a:hover{background:var(--brand2);color:var(--brand)}
+main{padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px;scroll-margin-top:52px}
+section.focus{border:2px solid var(--brand)}
+h2{margin:0 0 12px;font-size:20px;color:var(--brand)}
+h2 small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px}
+.lead{font-size:18px;font-weight:700;margin:0 0 6px}
+.muted{color:var(--sub);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--brand2);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--sub)}
+#k-top{font-size:19px;line-height:1.35;padding:4px 0 2px}
+ol.meet{margin:0;padding-left:22px}
+ol.meet li{margin:0 0 12px}
+ol.meet b{color:var(--brand)}
+ol.meet .cnt{display:inline-block;font-size:12px;background:var(--brand2);color:var(--brand);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;white-space:nowrap}
+.keep{background:var(--okbg);border-radius:12px;padding:12px 16px;margin-top:6px}
+.keep b{color:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.filters select,.filters input{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.filters input{flex:1;min-width:140px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.cat:hover,.cat.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand2)}
+.cat .hd{display:flex;align-items:center;gap:8px;font-weight:700}
+.cat .hd .ic{font-size:22px}
+.cat .hd .n{margin-left:auto;font-size:22px;color:var(--brand);font-variant-numeric:tabular-nums}
+.cat .tr{background:#edecf3;border-radius:6px;height:8px;overflow:hidden;margin:8px 0 6px}
+.cat .tr i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.cat .mix{font-size:12px;color:var(--sub)}
+.cat .mix .g{color:var(--ok);font-weight:700}
+.cat .mix .w{color:var(--warn);font-weight:700}
+.cat .ex{font-size:13px;color:var(--sub);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#list{margin-top:16px}
+.lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.lh h3{margin:0;font-size:18px;color:var(--brand)}
+.lh button{margin-left:auto;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.q{background:#fafafc;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px;white-space:pre-line}
+.q.g{border-left-color:var(--ok)}
+.q.w{border-left-color:var(--warn)}
+.q .tx{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.q.open .tx{display:block}
+.q .op{color:var(--brand);font-size:13px;cursor:pointer}
+.q.open .op{display:none}
+.q .m{display:block;color:var(--sub);font-size:12px;margin-top:4px;white-space:normal}
+.q .src{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--brand2);color:var(--brand)}
+.more{display:block;margin:10px auto 0;font-size:14px;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:999px;padding:6px 18px;cursor:pointer}
+.wall{display:flex;flex-wrap:wrap;gap:8px}
+.wall span{background:var(--brand2);border-radius:12px;padding:6px 12px;font-size:15px}
+.wall span small{display:block;color:var(--sub);font-size:11px}
+.empty{color:var(--sub);font-size:14px;padding:10px 0}
+.banner{display:none;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:14px}
+.keybox{max-width:420px;margin:60px auto;text-align:center}
+.keybox input{font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:220px}
+.keybox button{font-size:16px;padding:8px 16px;border:0;border-radius:8px;background:var(--brand);color:#fff;margin-left:6px;cursor:pointer}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 80px}
+@media (max-width:600px){main{padding:12px}section{padding:16px 14px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="back" href="/quanzhen-youth-hub/">‹ 回資訊總入口</a>
+  <h1><span class="ln">大會師意見回饋</span><br><span class="ln">分類匯整</span></h1>
+  <p>把問卷裡大家寫的文字意見，依主題分好類，開會時直接拿來參考</p>
+  <div class="status"><span class="pill" id="upd">讀取中…</span><button id="reload">↻ 立即更新</button></div>
+</div></header>
+<nav><div class="in">
+  <a href="#v1">一句話結論</a><a href="#v2">開會討論重點</a><a href="#v3">意見分類</a><a href="#v4">收穫金句</a>
+</div></nav>
+
+<main id="main">
+<div class="banner" id="drift"></div>
+
+<section id="v1" class="focus">
+  <h2>一句話結論 <small>依 12/07 的 116 份回覆整理</small></h2>
+  <p class="lead">大家肯定籌備團隊的用心；檢討面最多人提的是「青年交流與論壇時間不夠」，其次是現場動線、事前通知與排練，以及大會師要給誰參加。</p>
+  <div class="kpis">
+    <div class="kpi"><b id="k-n">–</b><span>份問卷</span></div>
+    <div class="kpi"><b id="k-c">–</b><span>則文字意見</span></div>
+    <div class="kpi"><b id="k-top">–</b><span>最多人提的主題</span></div>
+    <div class="kpi"><b id="k-ty">–</b><span>則感謝與鼓勵</span></div>
+  </div>
+</section>
+
+<section id="v2">
+  <h2>開會討論重點 <small>點數字可看原句</small></h2>
+  <ol class="meet">
+    <li><b>大會師要給誰參加？</b>有回饋提到參加者年齡層太廣，比較像三代一起的大會，建議先講清楚對象，再決定名稱和內容。<span class="cnt" data-c="pos"></span></li>
+    <li><b>青年交流時間要拉長。</b>論壇討論時間不夠，很多人還沒發言就結束；建議多留時間讓青年分享、提問。<span class="cnt" data-c="talk"></span></li>
+    <li><b>點傳師講話的長度與內容。</b>有人建議縮短時間，內容多貼近青年現在的生活。<span class="cnt" data-c="lead"></span></li>
+    <li><b>事前通知與排練。</b>服裝、流程、電子手冊、報到方式較晚通知，各單位知道的時間不一樣；表演排練時間太少。<span class="cnt" data-c="prep"></span></li>
+    <li><b>現場動線。</b>分流到各樓層、閉幕後領便當比較亂，建議加引導人員、座位圖。<span class="cnt" data-c="flow"></span></li>
+    <li><b>共融之夜。</b>氣氛溫馨受肯定；但邊烤肉邊玩桌邊活動太忙，戶外風大很冷，建議先吃再玩。<span class="cnt" data-c="night"></span></li>
+  </ol>
+  <div class="keep"><b>👍 值得保留：</b>報到系統、論壇小組討論、開閉幕表演、這次的午餐方式。<span class="muted">（工作人員回饋）</span></div>
+</section>
+
+<section id="v3">
+  <h2>意見分類 <small>點分類看所有原句</small></h2>
+  <div class="filters">
+    <select id="f-src"><option value="">全部來源</option></select>
+    <select id="f-reg"><option value="">全部區域</option></select>
+    <input id="f-q" type="search" placeholder="搜尋關鍵字，例如：論壇">
+  </div>
+  <div class="cats" id="cats"></div>
+  <div id="list"></div>
+  <p class="muted">原句左邊的顏色：綠色＝值得保留或感謝，橘色＝工作人員寫的最需改善，紫色＝其他建議。一則意見可能同時談到好幾個主題，所以會出現在不同分類。分類是用關鍵字自動分的，少數可能分得不準，請以原句為準。原句照填寫內容呈現，只標區域和身分，不寫姓名。</p>
+</section>
+
+<section id="v4">
+  <h2>收穫金句 <small>「最有收穫的一句話」</small></h2>
+  <div class="wall" id="wall"></div>
+</section>
+</main>
+<footer>基礎忠恕青年道務部・全真青年｜此頁含問卷原句，請勿轉傳到公開群組</footer>
+
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbx2-0P7P3C2XWqrzfSBD0PI7reBrjRdIIfz35Y6k3MMIdtBUfDawvS0Dx64FIIntEY/exec";
+const SNAP_N=116;
+const SRC=[["大會師_建議","大會師建議"],["共融之夜_建議","共融之夜建議"],["籌備_最需改善","籌備：最需改善"],["籌備_值得保留","籌備：值得保留"],
+  ["未來_開創","未來：開創"],["未來_人才","未來：人才"],["未來_高峰","未來：高峰"],["未來_其他建議","未來：其他建議"]];
+const CATS=[
+  {id:"pos",ic:"🎯",name:"大會師定位與參加對象",rx:/本質|定位|名稱|年齡|三代|老中青|名不符實|對象|非青年|層次|湊到人數|參與人數|像法會|要求人數/},
+  {id:"talk",ic:"💬",name:"青年交流與論壇時間",rx:/論壇|交流|討論|發言|破冰|QA|互動的時間|聽講|聽眾/},
+  {id:"lead",ic:"🎤",name:"點傳師講話與專題內容",rx:/點傳師 ?時間|講話|精神喊話|灌輸|上對下|賜導|專題|言詞|激勵|閉幕時間|演講/},
+  {id:"prep",ic:"🗓️",name:"事前籌備與資訊傳遞",rx:/彩排|綵排|排練|團練|準備時間|緊湊|緊迫|資訊|佈達|公佈|預告|手冊|服裝|分工|召集|提早|二天|兩天|半天|站位/},
+  {id:"flow",ic:"🚶",name:"現場流程與動線",rx:/動線|引導|便當|結束時|分流|座位|走道|網路|基地台|QR|報到|中午|吃飯|午餐|清潔|整潔|簽到/},
+  {id:"av",ic:"🔊",name:"音響、投影與影音",rx:/音響|喇叭|麥克風|投影|直播|錄影|音效|燈條|影音|攝影/},
+  {id:"night",ic:"🔥",name:"共融之夜：烤肉、天氣與活動",src:"共融之夜_建議",rx:/烤|燒|風|冷|瓦斯|支援前線|主持|後排|活動|表演|例行/},
+  {id:"gift",ic:"🎁",name:"摸彩與獎品",rx:/抽獎|摸彩|獎品|小獎|禮物|禮品/},
+  {id:"comm",ic:"🏘️",name:"社區拓點與讀經班",rx:/社區|拓點|讀經|里長|鄰里|活動中心|親子/},
+  {id:"talent",ic:"🌱",name:"人才培育與營隊",rx:/人才|培育|培訓|營隊|接棒|社團|志工|幹部的量能|斜槓|教案|訓練|協做|專業的課程/},
+  {id:"youth",ic:"✨",name:"吸引青年參與",rx:/年輕人|年青|吸引|多元|旅遊|團康|登山|自願|氣氛有點冷|學子|青年要多|帶動青年|鼓勵各區/},
+  {id:"mind",ic:"🚀",name:"心態與行動：走出去",rx:/走出去|做就對|踏出|願意做|愿力|身體力行|量力|堅定信念|使命感|心態|出去才有路|向前邁進|再創|做出20/},
+  {id:"kaihuang",ic:"🌏",name:"渡人成全與開荒",rx:/渡|開荒|佈道|布道|成全|國外|出國|海外/},
+  {id:"merge",ic:"🤝",name:"全真整合與跨區共辦",rx:/整合|共辦|跨區|分區|打破|平台|行事曆|地域|跨單位/},
+  {id:"thanks",ic:"🙏",name:"感謝與鼓勵",rx:/辛苦|感恩|感謝|謝謝|很棒|讚|加油|用心|溫馨|温馨|感動|歡樂|很好|有趣|凝聚|繼續|棒|創意|豐富|下一次/}
+];
+const TRIVIAL=/^(無|沒有|沒有喔|沒參加|暫無|無意見|x|-|—|\.)[。！!~～]*$/i;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};
+let V=[],W=[],CUR="",SHOW=15;
+
+function getKey(){
+  const h=(location.hash.match(/k=([^&]+)/)||[])[1];
+  if(h){try{localStorage.setItem("zyk",h)}catch(e){}return h}
+  try{return localStorage.getItem("zyk")||""}catch(e){return ""}
+}
+function askKey(msg){
+  $("main").innerHTML=`<div class="keybox"><p>${msg||"請輸入回饋看板的密碼（看板網址 #k= 後面那段）"}</p><input id="kin" type="password"><button id="kgo">開啟</button></div>`;
+  $("kgo").onclick=()=>{const v=$("kin").value.trim();if(v){location.hash="k="+v;location.reload()}};
+}
+// 身分只留類別，「其他：」後面的說明不顯示，避免認出是誰
+function who(r){
+  const reg=String(r["區域"]||"").startsWith("其他")?"其他":(r["區域"]||"未填區域");
+  const ids=String(r["身分"]||"").split("、").map(s=>s.trim()).filter(Boolean).map(s=>s.startsWith("其他")?"其他":s);
+  return reg+"・"+([...new Set(ids)].join("、")||"未填身分");
+}
+function regOf(r){return String(r["區域"]||"").startsWith("其他")?"其他":(r["區域"]||"未填區域")}
+
+async function load(){
+  const KEY=getKey(); if(!KEY){askKey();return}
+  const btn=$("reload"); btn.disabled=true; btn.textContent="讀取中…";
+  try{
+    const r=await fetch(GAS_URL+"?action=list&k="+encodeURIComponent(KEY)+"&t="+Date.now());
+    const j=await r.json();
+    if(!j.ok){ if(j.msg==="key"){try{localStorage.removeItem("zyk")}catch(e){} askKey("密碼不正確，請重新輸入");return} throw 0 }
+    const rows=j.rows.filter(r=>!String(r["送出編號"]||"").startsWith("TEST")&&!String(r["身分"]||"").includes("測試資料"));
+    build(rows); set("upd","資料更新於 "+j.now);
+  }catch(e){ set("upd","讀取失敗，請稍後按「立即更新」"); }
+  btn.disabled=false; btn.textContent="↻ 立即更新";
+}
+
+function build(rows){
+  V=[];W=[];const seen=new Set();
+  rows.forEach(r=>{
+    SRC.forEach(([k,label])=>{
+      const t=String(r[k]||"").trim();
+      if(!t||t.length<2&&!/[讚棒]/.test(t)||TRIVIAL.test(t))return;
+      const sig=k+"|"+regOf(r)+"|"+t; if(seen.has(sig))return; seen.add(sig);
+      let cats=CATS.filter(c=>c.id!=="thanks"&&(!c.src||c.src===k)&&c.rx.test(t)).map(c=>c.id);
+      if(!cats.length&&CATS[CATS.length-1].rx.test(t))cats=["thanks"];
+      if(!cats.length)cats=["other"];
+      const tone=k==="籌備_值得保留"||cats[0]==="thanks"?"g":(k==="籌備_最需改善"?"w":"");
+      V.push({t,k,label,who:who(r),reg:regOf(r),cats,tone});
+    });
+    const g=String(r["大會師_最有收穫的一句話"]||"").trim();
+    if(g&&!TRIVIAL.test(g)){const sig="g|"+regOf(r)+"|"+g; if(!seen.has(sig)){seen.add(sig);W.push({t:g,who:who(r)})}}
+  });
+  const regs=[...new Set(V.map(v=>v.reg))].sort();
+  $("f-src").innerHTML=`<option value="">全部來源</option>`+SRC.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
+  $("f-reg").innerHTML=`<option value="">全部區域</option>`+regs.map(r=>`<option>${esc(r)}</option>`).join("");
+  set("k-n",rows.length); set("k-c",V.length);
+  set("k-ty",V.filter(v=>v.cats[0]==="thanks").length);
+  const n=CATS.filter(c=>c.id!=="thanks").map(c=>({c,n:V.filter(v=>v.cats.includes(c.id)).length})).sort((a,b)=>b.n-a.n)[0];
+  if(n)set("k-top",n.c.ic+" "+n.c.name.replace(/與.*$/,""));
+  document.querySelectorAll(".cnt").forEach(el=>{const id=el.dataset.c;el.textContent=V.filter(v=>v.cats.includes(id)).length+" 則 ›";el.onclick=()=>{CUR=id;SHOW=15;render();$("v3").scrollIntoView({behavior:"smooth"})}});
+  if(rows.length-SNAP_N>=15){const b=$("drift");b.style.display="block";b.textContent=`目前已有 ${rows.length} 份回覆，比上面結論整理時（${SNAP_N} 份）多了 ${rows.length-SNAP_N} 份，結論文字可能需要更新。下方分類與原句是即時的。`}
+  $("wall").innerHTML=W.length?W.map(w=>`<span>${esc(w.t)}<small>${esc(w.who)}</small></span>`).join(""):`<div class="empty">尚無資料</div>`;
+  render();
+}
+
+function filtered(){
+  const s=$("f-src").value,g=$("f-reg").value,q=$("f-q").value.trim();
+  return V.filter(v=>(!s||v.k===s)&&(!g||v.reg===g)&&(!q||v.t.includes(q)));
+}
+function render(){
+  const F=filtered();
+  const all=[...CATS,{id:"other",ic:"📎",name:"其他意見"}];
+  const counts=all.map(c=>({c,items:F.filter(v=>v.cats.includes(c.id))})).filter(x=>x.items.length);
+  const max=Math.max(1,...counts.filter(x=>x.c.id!=="thanks").map(x=>x.items.length));
+  counts.sort((a,b)=>(a.c.id==="thanks")-(b.c.id==="thanks")||(a.c.id==="other")-(b.c.id==="other")||b.items.length-a.items.length);
+  $("cats").innerHTML=counts.length?counts.map(({c,items})=>{
+    return `<button class="cat${CUR===c.id?" on":""}" data-id="${c.id}"><div class="hd"><span class="ic">${c.ic}</span><span>${esc(c.name)}</span><span class="n">${items.length}</span></div>
+      <div class="tr"><i style="width:${Math.min(100,items.length/max*100)}%"></i></div>
+      <div class="ex">${esc(items[0].t.slice(0,60))}</div></button>`}).join(""):`<div class="empty">沒有符合的意見</div>`;
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{CUR=CUR===b.dataset.id?"":b.dataset.id;SHOW=15;render();if(CUR)$("list").scrollIntoView({behavior:"smooth",block:"start"})});
+  const L=$("list");
+  if(!CUR){L.innerHTML="";return}
+  const c=all.find(x=>x.id===CUR),items=F.filter(v=>v.cats.includes(CUR)).sort((a,b)=>(a.tone==="g")-(b.tone==="g")||SRC.findIndex(x=>x[0]===a.k)-SRC.findIndex(x=>x[0]===b.k));
+  L.innerHTML=`<div class="lh"><h3>${c.ic} ${esc(c.name)}（${items.length} 則）</h3><button id="close">收起 ✕</button></div>`+
+    (items.length?items.slice(0,SHOW).map(v=>`<div class="q ${v.tone}"><div class="tx">${esc(v.t)}</div>${v.t.length>110||v.t.split(/\n/).length>5?`<span class="op">▼ 看全文</span>`:""}<span class="m"><span class="src">${esc(v.label)}</span>${esc(v.who)}</span></div>`).join(""):`<div class="empty">沒有符合的意見</div>`)+
+    (items.length>SHOW?`<button class="more" id="more">再看 ${Math.min(15,items.length-SHOW)} 則（還有 ${items.length-SHOW} 則）</button>`:"");
+  $("close").onclick=()=>{CUR="";render()};
+  L.querySelectorAll(".op").forEach(o=>o.onclick=()=>o.parentNode.classList.add("open"));
+  const m=$("more"); if(m)m.onclick=()=>{SHOW+=15;render()};
+}
+["f-src","f-reg"].forEach(id=>$(id).onchange=render);
+$("f-q").oninput=render;
+$("reload").onclick=load;
+load();
+</script>
+<script src="/quanzhen-youth-hub/opinion.js" data-board="大會師意見回饋 分類匯整"></script>
+</body>
+</html>
